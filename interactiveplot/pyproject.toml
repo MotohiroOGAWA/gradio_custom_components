@@ -45,7 +45,7 @@ classifiers = [
 dev = ["build", "twine"]
 
 [tool.hatch.build]
-artifacts = ["/backend/gradio_interactiveplot/templates", "*.pyi"]
+artifacts = ["/backend/gradio_interactiveplot/templates", "*.pyi", "/home/user/.local/lib/python3.11/site-packages/gradio_interactiveplot/templates"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["/backend/gradio_interactiveplot"]
