@@ -65,7 +65,7 @@ def make_scatter():
             {"peak_id": 3, "label": "peak_250"},
         ],
     ))
-    fig.update_layout(title="Scatter / MS Peaks", dragmode="select")
+    fig.update_layout(title="Scatter", dragmode="select")
     return fig
 
 
