@@ -15,12 +15,32 @@ class MSEntityViewer(Component):
         value: Any = None,
         *,
         page_size: int = 20,
+        initial_page: int = 1,
+        initial_columns: list[str] | None = None,
+        width: int | str | None = None,
+        height: int | str | None = None,
         label: str | None = None,
         **kwargs: Any,
     ) -> None:
         if isinstance(page_size, bool) or not isinstance(page_size, int) or page_size < 1:
             raise ValueError("page_size must be a positive integer")
+        if isinstance(initial_page, bool) or not isinstance(initial_page, int) or initial_page < 1:
+            raise ValueError("initial_page must be a positive integer")
+        if initial_columns is not None and (
+            not isinstance(initial_columns, list)
+            or any(not isinstance(column, str) for column in initial_columns)
+        ):
+            raise TypeError("initial_columns must be a list of column names or None")
+        for name, dimension in (("width", width), ("height", height)):
+            if dimension is not None and not isinstance(dimension, (int, str)):
+                raise TypeError(f"{name} must be an integer, CSS string, or None")
+            if isinstance(dimension, int) and dimension < 1:
+                raise ValueError(f"{name} must be positive")
         self.page_size = page_size
+        self.initial_page = initial_page
+        self.initial_columns = initial_columns
+        self.width = width
+        self.height = height
         self._dataset: Any = None
         super().__init__(value=value, label=label, **kwargs)
         if get_blocks_context() is not None:
@@ -108,7 +128,7 @@ class MSEntityViewer(Component):
         if not isinstance(value, MSDataset):
             raise TypeError("value must be an msentity.MSDataset, a compatible dict, or None")
         self._dataset = value
-        return self._serialize_page(value, 0)
+        return self._serialize_page(value, self.initial_page - 1)
 
     def api_info(self) -> dict[str, Any]:
         return {"type": "object", "description": "Serialized msentity dataset."}

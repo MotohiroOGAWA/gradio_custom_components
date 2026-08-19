@@ -4,6 +4,27 @@
 
 A Gradio table viewer for msentity datasets with an interactive spectrum window.
 
+## Initial view configuration
+
+The component follows the width of its Gradio parent by default. `width` and
+`height` accept pixel integers or CSS dimension strings. Visible columns and the
+initial page can also be selected by the application developer.
+
+```python
+MSEntityViewer(
+    dataset,
+    page_size=50,
+    initial_page=2,  # one-based
+    initial_columns=["Name", "PrecursorMZ", "IonMode"],
+    width="80vw",   # None means 100% of the parent
+    height=600,      # None means automatic height
+)
+```
+
+With `initial_columns=None` (the default), every metadata column is checked and
+visible. Users can toggle all columns or individual columns from the Columns
+menu.
+
 ## Installation
 
 ```bash

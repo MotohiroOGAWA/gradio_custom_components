@@ -34,6 +34,19 @@ def test_page_size():
         MSEntityViewer(page_size=0)
 
 
+def test_initial_view_options():
+    component = MSEntityViewer(
+        initial_page=2,
+        initial_columns=["Name"],
+        width="80vw",
+        height=500,
+    )
+    assert component.initial_page == 2
+    assert component.initial_columns == ["Name"]
+    assert component.width == "80vw"
+    assert component.height == 500
+
+
 def test_only_requested_page_is_serialized():
     count = 55
     metadata = pd.DataFrame({"Name": [f"S{i}" for i in range(count)]})
