@@ -1,0 +1,6 @@
+{
+  "extends": "@tsconfig/svelte/tsconfig.json",
+  "compilerOptions": {"allowJs": true, "checkJs": true, "esModuleInterop": true},
+  "include": ["*.svelte", "*.ts"]
+}
+

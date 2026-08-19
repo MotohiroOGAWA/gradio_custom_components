@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling", "hatch-requirements-txt", "hatch-fancy-pypi-readme>=22.5.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gradio_msentityviewer"
+version = "0.1.0"
+description = "A Gradio table viewer for msentity datasets with an interactive spectrum window."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Motohiro Ogawa" }]
+keywords = ["gradio-custom-component", "mass-spectrometry", "msentity", "spectrum"]
+dependencies = [
+  "gradio>=4.0,<7.0",
+  "msentity @ git+https://github.com/MotohiroOGAWA/msentity.git",
+]
+
+[project.optional-dependencies]
+dev = ["build", "pytest"]
+
+[tool.hatch.build]
+artifacts = ["/backend/gradio_msentityviewer/templates", "*.pyi"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["/backend/gradio_msentityviewer"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
