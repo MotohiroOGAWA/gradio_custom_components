@@ -1,7 +1,5 @@
 <script lang="ts">
-  import Index from "./Index.svelte";
-  export let value: any;
+  let { value }: { value: any } = $props();
 </script>
 
-<Index {value} />
-
+<pre>{JSON.stringify(value, null, 2)}</pre>

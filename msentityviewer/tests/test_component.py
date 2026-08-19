@@ -32,3 +32,21 @@ def test_page_size():
     assert MSEntityViewer(page_size=40).page_size == 40
     with pytest.raises(ValueError):
         MSEntityViewer(page_size=0)
+
+
+def test_only_requested_page_is_serialized():
+    count = 55
+    metadata = pd.DataFrame({"Name": [f"S{i}" for i in range(count)]})
+    data = np.column_stack([np.arange(count, dtype=float), np.ones(count)])
+    dataset = MSDataset(metadata, PeakSeries(data, np.arange(count + 1)))
+    component = MSEntityViewer(page_size=20)
+
+    first = component.postprocess(dataset)
+    third = component._load_page({"_page_request": 2})
+
+    assert len(first["rows"]) == 20
+    assert len(first["spectra"]) == 20
+    assert first["total_rows"] == 55
+    assert first["total_pages"] == 3
+    assert [row["Name"] for row in third["rows"]] == [f"S{i}" for i in range(40, 55)]
+    assert third["row_offset"] == 40

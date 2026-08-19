@@ -1,859 +1,656 @@
-const {
-  SvelteComponent: xt,
-  append_hydration: o,
-  attr: d,
-  children: x,
-  claim_element: v,
-  claim_space: st,
-  claim_svg_element: at,
-  claim_text: N,
-  destroy_each: Pe,
-  detach: g,
-  element: p,
-  empty: it,
-  ensure_array_like: pe,
-  get_svelte_dataset: Ge,
-  init: wt,
-  insert_hydration: _e,
-  listen: me,
-  noop: ot,
-  run_all: jt,
-  safe_not_equal: St,
-  set_data: te,
-  set_input_value: rt,
-  space: dt,
-  svg_element: ct,
-  text: I,
-  toggle_class: ut
-} = window.__gradio__svelte__internal;
-function ht(e, l, t) {
-  const s = e.slice();
-  return s[36] = l[t], s;
-}
-function ft(e, l, t) {
-  const s = e.slice();
-  return s[39] = l[t], s;
-}
-function mt(e, l, t) {
-  const s = e.slice();
-  return s[39] = l[t], s;
-}
-function gt(e, l, t) {
-  const s = e.slice();
-  return s[39] = l[t], s;
-}
-function vt(e) {
-  var $e;
-  let l, t, s, i, u = (
-    /*rows*/
-    e[8].length.toLocaleString() + ""
-  ), h, j, M = (
-    /*selectedColumns*/
-    e[12].length + ""
-  ), _, m, y = (
-    /*columns*/
-    e[7].length + ""
-  ), c, w, E = (
-    /*value*/
-    ($e = e[0]) != null && $e.description ? ` · ${/*value*/
-    e[0].description}` : ""
-  ), Y, J, P, T, ae = "Columns", k, A, Q, V, L, C, K, be = "Search", B, ge, q, le, r, S, G, Te = "Spectrum", ie, Se, ue, n, z = (
-    /*filteredRows*/
-    (e[11].length ? (
-      /*page*/
-      e[6] * /*effectivePageSize*/
-      e[10] + 1
-    ) : 0) + ""
-  ), W, oe, Z = Math.min(
-    /*page*/
-    (e[6] + 1) * /*effectivePageSize*/
-    e[10],
-    /*filteredRows*/
-    e[11].length
-  ) + "", $, re, ne = (
-    /*filteredRows*/
-    e[11].length + ""
-  ), ke, de, se, Ee, Ae, ve, ee, Me, Be, Ne, he, qe, Ie, ye, ze, Re, Le, Ue, Ze, X = (
-    /*label*/
-    e[1] && pt(e)
-  ), xe = pe(
-    /*columns*/
-    e[7]
-  ), R = [];
-  for (let a = 0; a < xe.length; a += 1)
-    R[a] = _t(gt(e, xe, a));
-  let we = pe(
-    /*selectedColumns*/
-    e[12]
-  ), U = [];
-  for (let a = 0; a < we.length; a += 1)
-    U[a] = bt(mt(e, we, a));
-  let fe = pe(
-    /*pageRows*/
-    e[13]
-  ), F = [];
-  for (let a = 0; a < fe.length; a += 1)
-    F[a] = Et(ht(e, fe, a));
-  let O = null;
-  return fe.length || (O = yt(e)), {
-    c() {
-      l = p("div"), t = p("div"), s = p("div"), X && X.c(), i = p("div"), h = I(u), j = I(" spectra · "), _ = I(M), m = I("/"), c = I(y), w = I(" columns"), Y = I(E), J = p("div"), P = p("details"), T = p("summary"), T.textContent = ae, k = p("div"), A = p("label"), Q = p("input"), L = I("All columns");
-      for (let a = 0; a < R.length; a += 1)
-        R[a].c();
-      C = p("label"), K = p("span"), K.textContent = be, B = p("input"), ge = dt(), q = p("div"), le = p("table"), r = p("thead"), S = p("tr"), G = p("th"), G.textContent = Te;
-      for (let a = 0; a < U.length; a += 1)
-        U[a].c();
-      ie = p("tbody");
-      for (let a = 0; a < F.length; a += 1)
-        F[a].c();
-      O && O.c(), Se = dt(), ue = p("div"), n = p("span"), W = I(z), oe = I("–"), $ = I(Z), re = I(" of "), ke = I(ne), de = p("div"), se = p("button"), Ee = I("‹"), ve = p("span"), ee = p("input"), Be = I(" / "), Ne = I(
-        /*pageCount*/
-        e[9]
-      ), he = p("button"), qe = I("›"), ye = p("span"), ze = I(
-        /*effectivePageSize*/
-        e[10]
-      ), Re = I(" rows/page"), this.h();
-    },
-    l(a) {
-      l = v(a, "DIV", { id: !0, class: !0 });
-      var b = x(l);
-      t = v(b, "DIV", { class: !0 });
-      var D = x(t);
-      s = v(D, "DIV", {});
-      var f = x(s);
-      X && X.l(f), i = v(f, "DIV", { class: !0 });
-      var H = x(i);
-      h = N(H, u), j = N(H, " spectra · "), _ = N(H, M), m = N(H, "/"), c = N(H, y), w = N(H, " columns"), Y = N(H, E), H.forEach(g), f.forEach(g), J = v(D, "DIV", { class: !0 });
-      var Fe = x(J);
-      P = v(Fe, "DETAILS", { class: !0 });
-      var Oe = x(P);
-      T = v(Oe, "SUMMARY", { class: !0, "data-svelte-h": !0 }), Ge(T) !== "svelte-xmejl7" && (T.textContent = ae), k = v(Oe, "DIV", { class: !0 });
-      var He = x(k);
-      A = v(He, "LABEL", { class: !0 });
-      var Ye = x(A);
-      Q = v(Ye, "INPUT", { type: !0, class: !0 }), L = N(Ye, "All columns"), Ye.forEach(g);
-      for (let ce = 0; ce < R.length; ce += 1)
-        R[ce].l(He);
-      He.forEach(g), Oe.forEach(g), C = v(Fe, "LABEL", { class: !0 });
-      var Je = x(C);
-      K = v(Je, "SPAN", { class: !0, "data-svelte-h": !0 }), Ge(K) !== "svelte-iecwuy" && (K.textContent = be), B = v(Je, "INPUT", { placeholder: !0, class: !0 }), Je.forEach(g), Fe.forEach(g), D.forEach(g), ge = st(b), q = v(b, "DIV", { class: !0 });
-      var et = x(q);
-      le = v(et, "TABLE", { class: !0 });
-      var Ke = x(le);
-      r = v(Ke, "THEAD", {});
-      var tt = x(r);
-      S = v(tt, "TR", {});
-      var We = x(S);
-      G = v(We, "TH", { class: !0, "data-svelte-h": !0 }), Ge(G) !== "svelte-1np41lm" && (G.textContent = Te);
-      for (let ce = 0; ce < U.length; ce += 1)
-        U[ce].l(We);
-      We.forEach(g), tt.forEach(g), ie = v(Ke, "TBODY", { class: !0 });
-      var Xe = x(ie);
-      for (let ce = 0; ce < F.length; ce += 1)
-        F[ce].l(Xe);
-      O && O.l(Xe), Xe.forEach(g), Ke.forEach(g), et.forEach(g), Se = st(b), ue = v(b, "DIV", { class: !0 });
-      var Ce = x(ue);
-      n = v(Ce, "SPAN", { class: !0 });
-      var je = x(n);
-      W = N(je, z), oe = N(je, "–"), $ = N(je, Z), re = N(je, " of "), ke = N(je, ne), je.forEach(g), de = v(Ce, "DIV", { class: !0 });
-      var De = x(de);
-      se = v(De, "BUTTON", { class: !0 });
-      var lt = x(se);
-      Ee = N(lt, "‹"), lt.forEach(g), ve = v(De, "SPAN", { class: !0 });
-      var Ve = x(ve);
-      ee = v(Ve, "INPUT", {
-        type: !0,
-        min: !0,
-        max: !0,
-        class: !0
-      }), Be = N(Ve, " / "), Ne = N(
-        Ve,
-        /*pageCount*/
-        e[9]
-      ), Ve.forEach(g), he = v(De, "BUTTON", { class: !0 });
-      var nt = x(he);
-      qe = N(nt, "›"), nt.forEach(g), De.forEach(g), ye = v(Ce, "SPAN", { class: !0 });
-      var Qe = x(ye);
-      ze = N(
-        Qe,
-        /*effectivePageSize*/
-        e[10]
-      ), Re = N(Qe, " rows/page"), Qe.forEach(g), Ce.forEach(g), b.forEach(g), this.h();
-    },
-    h() {
-      d(i, "class", "summary svelte-m7gf6j"), d(T, "class", "svelte-m7gf6j"), d(Q, "type", "checkbox"), Q.checked = V = /*selectedColumns*/
-      e[12].length === /*columns*/
-      e[7].length, d(Q, "class", "svelte-m7gf6j"), d(A, "class", "all svelte-m7gf6j"), d(k, "class", "column-menu svelte-m7gf6j"), d(P, "class", "svelte-m7gf6j"), d(K, "class", "svelte-m7gf6j"), d(B, "placeholder", "Filter metadata…"), d(B, "class", "svelte-m7gf6j"), d(C, "class", "search svelte-m7gf6j"), d(J, "class", "tools svelte-m7gf6j"), d(t, "class", "toolbar svelte-m7gf6j"), d(G, "class", "spectrum-column svelte-m7gf6j"), d(ie, "class", "svelte-m7gf6j"), d(le, "class", "svelte-m7gf6j"), d(q, "class", "table-wrap svelte-m7gf6j"), d(n, "class", "svelte-m7gf6j"), se.disabled = Ae = /*page*/
-      e[6] === 0, d(se, "class", "svelte-m7gf6j"), d(ee, "type", "number"), d(ee, "min", "1"), d(
-        ee,
-        "max",
-        /*pageCount*/
-        e[9]
-      ), ee.value = Me = /*page*/
-      e[6] + 1, d(ee, "class", "svelte-m7gf6j"), d(ve, "class", "svelte-m7gf6j"), he.disabled = Ie = /*page*/
-      e[6] >= /*pageCount*/
-      e[9] - 1, d(he, "class", "svelte-m7gf6j"), d(de, "class", "page-controls svelte-m7gf6j"), d(ye, "class", "svelte-m7gf6j"), d(ue, "class", "pagination svelte-m7gf6j"), d(
-        l,
-        "id",
-        /*elem_id*/
-        e[3]
-      ), d(l, "class", Le = "msentity-viewer " + /*elem_classes*/
-      e[4].join(" ") + " svelte-m7gf6j"), ut(
-        l,
-        "invisible",
-        /*visible*/
-        e[2] === "hidden"
-      );
-    },
-    m(a, b) {
-      _e(a, l, b), o(l, t), o(t, s), X && X.m(s, null), o(s, i), o(i, h), o(i, j), o(i, _), o(i, m), o(i, c), o(i, w), o(i, Y), o(t, J), o(J, P), o(P, T), o(P, k), o(k, A), o(A, Q), o(A, L);
-      for (let D = 0; D < R.length; D += 1)
-        R[D] && R[D].m(k, null);
-      o(J, C), o(C, K), o(C, B), rt(
-        B,
-        /*query*/
-        e[5]
-      ), o(l, ge), o(l, q), o(q, le), o(le, r), o(r, S), o(S, G);
-      for (let D = 0; D < U.length; D += 1)
-        U[D] && U[D].m(S, null);
-      o(le, ie);
-      for (let D = 0; D < F.length; D += 1)
-        F[D] && F[D].m(ie, null);
-      O && O.m(ie, null), o(l, Se), o(l, ue), o(ue, n), o(n, W), o(n, oe), o(n, $), o(n, re), o(n, ke), o(ue, de), o(de, se), o(se, Ee), o(de, ve), o(ve, ee), o(ve, Be), o(ve, Ne), o(de, he), o(he, qe), o(ue, ye), o(ye, ze), o(ye, Re), Ue || (Ze = [
-        me(
-          Q,
-          "change",
-          /*change_handler*/
-          e[23]
-        ),
-        me(
-          B,
-          "input",
-          /*input1_input_handler*/
-          e[25]
-        ),
-        me(
-          B,
-          "input",
-          /*input_handler*/
-          e[26]
-        ),
-        me(
-          se,
-          "click",
-          /*click_handler_1*/
-          e[28]
-        ),
-        me(
-          ee,
-          "change",
-          /*change_handler_2*/
-          e[29]
-        ),
-        me(
-          ee,
-          "keydown",
-          /*keydown_handler*/
-          e[30]
-        ),
-        me(
-          he,
-          "click",
-          /*click_handler_2*/
-          e[31]
-        )
-      ], Ue = !0);
-    },
-    p(a, b) {
-      var D;
-      if (/*label*/
-      a[1] ? X ? X.p(a, b) : (X = pt(a), X.c(), X.m(s, i)) : X && (X.d(1), X = null), b[0] & /*rows*/
-      256 && u !== (u = /*rows*/
-      a[8].length.toLocaleString() + "") && te(h, u), b[0] & /*selectedColumns*/
-      4096 && M !== (M = /*selectedColumns*/
-      a[12].length + "") && te(_, M), b[0] & /*columns*/
-      128 && y !== (y = /*columns*/
-      a[7].length + "") && te(c, y), b[0] & /*value*/
-      1 && E !== (E = /*value*/
-      (D = a[0]) != null && D.description ? ` · ${/*value*/
-      a[0].description}` : "") && te(Y, E), b[0] & /*selectedColumns, columns*/
-      4224 && V !== (V = /*selectedColumns*/
-      a[12].length === /*columns*/
-      a[7].length) && (Q.checked = V), b[0] & /*columns, selectedColumns, toggleColumn*/
-      36992) {
-        xe = pe(
-          /*columns*/
-          a[7]
-        );
-        let f;
-        for (f = 0; f < xe.length; f += 1) {
-          const H = gt(a, xe, f);
-          R[f] ? R[f].p(H, b) : (R[f] = _t(H), R[f].c(), R[f].m(k, null));
-        }
-        for (; f < R.length; f += 1)
-          R[f].d(1);
-        R.length = xe.length;
-      }
-      if (b[0] & /*query*/
-      32 && B.value !== /*query*/
-      a[5] && rt(
-        B,
-        /*query*/
-        a[5]
-      ), b[0] & /*selectedColumns*/
-      4096) {
-        we = pe(
-          /*selectedColumns*/
-          a[12]
-        );
-        let f;
-        for (f = 0; f < we.length; f += 1) {
-          const H = mt(a, we, f);
-          U[f] ? U[f].p(H, b) : (U[f] = bt(H), U[f].c(), U[f].m(S, null));
-        }
-        for (; f < U.length; f += 1)
-          U[f].d(1);
-        U.length = we.length;
-      }
-      if (b[0] & /*selectedColumns, display, pageRows, openSpectrum*/
-      159744) {
-        fe = pe(
-          /*pageRows*/
-          a[13]
-        );
-        let f;
-        for (f = 0; f < fe.length; f += 1) {
-          const H = ht(a, fe, f);
-          F[f] ? F[f].p(H, b) : (F[f] = Et(H), F[f].c(), F[f].m(ie, null));
-        }
-        for (; f < F.length; f += 1)
-          F[f].d(1);
-        F.length = fe.length, !fe.length && O ? O.p(a, b) : fe.length ? O && (O.d(1), O = null) : (O = yt(a), O.c(), O.m(ie, null));
-      }
-      b[0] & /*filteredRows, page, effectivePageSize*/
-      3136 && z !== (z = /*filteredRows*/
-      (a[11].length ? (
-        /*page*/
-        a[6] * /*effectivePageSize*/
-        a[10] + 1
-      ) : 0) + "") && te(W, z), b[0] & /*page, effectivePageSize, filteredRows*/
-      3136 && Z !== (Z = Math.min(
-        /*page*/
-        (a[6] + 1) * /*effectivePageSize*/
-        a[10],
-        /*filteredRows*/
-        a[11].length
-      ) + "") && te($, Z), b[0] & /*filteredRows*/
-      2048 && ne !== (ne = /*filteredRows*/
-      a[11].length + "") && te(ke, ne), b[0] & /*page*/
-      64 && Ae !== (Ae = /*page*/
-      a[6] === 0) && (se.disabled = Ae), b[0] & /*pageCount*/
-      512 && d(
-        ee,
-        "max",
-        /*pageCount*/
-        a[9]
-      ), b[0] & /*page*/
-      64 && Me !== (Me = /*page*/
-      a[6] + 1) && ee.value !== Me && (ee.value = Me), b[0] & /*pageCount*/
-      512 && te(
-        Ne,
-        /*pageCount*/
-        a[9]
-      ), b[0] & /*page, pageCount*/
-      576 && Ie !== (Ie = /*page*/
-      a[6] >= /*pageCount*/
-      a[9] - 1) && (he.disabled = Ie), b[0] & /*effectivePageSize*/
-      1024 && te(
-        ze,
-        /*effectivePageSize*/
-        a[10]
-      ), b[0] & /*elem_id*/
-      8 && d(
-        l,
-        "id",
-        /*elem_id*/
-        a[3]
-      ), b[0] & /*elem_classes*/
-      16 && Le !== (Le = "msentity-viewer " + /*elem_classes*/
-      a[4].join(" ") + " svelte-m7gf6j") && d(l, "class", Le), b[0] & /*elem_classes, visible*/
-      20 && ut(
-        l,
-        "invisible",
-        /*visible*/
-        a[2] === "hidden"
-      );
-    },
-    d(a) {
-      a && g(l), X && X.d(), Pe(R, a), Pe(U, a), Pe(F, a), O && O.d(), Ue = !1, jt(Ze);
-    }
-  };
-}
-function pt(e) {
-  let l, t;
-  return {
-    c() {
-      l = p("div"), t = I(
-        /*label*/
-        e[1]
-      ), this.h();
-    },
-    l(s) {
-      l = v(s, "DIV", { class: !0 });
-      var i = x(l);
-      t = N(
-        i,
-        /*label*/
-        e[1]
-      ), i.forEach(g), this.h();
-    },
-    h() {
-      d(l, "class", "label svelte-m7gf6j");
-    },
-    m(s, i) {
-      _e(s, l, i), o(l, t);
-    },
-    p(s, i) {
-      i[0] & /*label*/
-      2 && te(
-        t,
-        /*label*/
-        s[1]
-      );
-    },
-    d(s) {
-      s && g(l);
-    }
-  };
-}
-function _t(e) {
-  let l, t, s, i = (
-    /*c*/
-    e[39] + ""
-  ), u, h, j;
-  function M() {
-    return (
-      /*change_handler_1*/
-      e[24](
-        /*c*/
-        e[39]
-      )
-    );
-  }
-  return {
-    c() {
-      l = p("label"), t = p("input"), u = I(i), this.h();
-    },
-    l(_) {
-      l = v(_, "LABEL", { class: !0 });
-      var m = x(l);
-      t = v(m, "INPUT", { type: !0, class: !0 }), u = N(m, i), m.forEach(g), this.h();
-    },
-    h() {
-      d(t, "type", "checkbox"), t.checked = s = /*selectedColumns*/
-      e[12].includes(
-        /*c*/
-        e[39]
-      ), d(t, "class", "svelte-m7gf6j"), d(l, "class", "svelte-m7gf6j");
-    },
-    m(_, m) {
-      _e(_, l, m), o(l, t), o(l, u), h || (j = me(t, "change", M), h = !0);
-    },
-    p(_, m) {
-      e = _, m[0] & /*selectedColumns, columns*/
-      4224 && s !== (s = /*selectedColumns*/
-      e[12].includes(
-        /*c*/
-        e[39]
-      )) && (t.checked = s), m[0] & /*columns*/
-      128 && i !== (i = /*c*/
-      e[39] + "") && te(u, i);
-    },
-    d(_) {
-      _ && g(l), h = !1, j();
-    }
-  };
-}
-function bt(e) {
-  let l, t = (
-    /*c*/
-    e[39] + ""
-  ), s;
-  return {
-    c() {
-      l = p("th"), s = I(t), this.h();
-    },
-    l(i) {
-      l = v(i, "TH", { class: !0 });
-      var u = x(l);
-      s = N(u, t), u.forEach(g), this.h();
-    },
-    h() {
-      d(l, "class", "svelte-m7gf6j");
-    },
-    m(i, u) {
-      _e(i, l, u), o(l, s);
-    },
-    p(i, u) {
-      u[0] & /*selectedColumns*/
-      4096 && t !== (t = /*c*/
-      i[39] + "") && te(s, t);
-    },
-    d(i) {
-      i && g(l);
-    }
-  };
-}
-function yt(e) {
-  let l, t, s, i;
-  return {
-    c() {
-      l = p("tr"), t = p("td"), s = I("No spectra match this search."), this.h();
-    },
-    l(u) {
-      l = v(u, "TR", {});
-      var h = x(l);
-      t = v(h, "TD", { colspan: !0, class: !0 });
-      var j = x(t);
-      s = N(j, "No spectra match this search."), j.forEach(g), h.forEach(g), this.h();
-    },
-    h() {
-      d(t, "colspan", i = /*selectedColumns*/
-      e[12].length + 1), d(t, "class", "empty svelte-m7gf6j");
-    },
-    m(u, h) {
-      _e(u, l, h), o(l, t), o(t, s);
-    },
-    p(u, h) {
-      h[0] & /*selectedColumns*/
-      4096 && i !== (i = /*selectedColumns*/
-      u[12].length + 1) && d(t, "colspan", i);
-    },
-    d(u) {
-      u && g(l);
-    }
-  };
-}
-function kt(e) {
-  var u;
-  let l, t = (
-    /*display*/
-    e[14](
-      /*item*/
-      (u = e[36].row) == null ? void 0 : u[
-        /*c*/
-        e[39]
-      ]
-    ) + ""
-  ), s, i;
-  return {
-    c() {
-      l = p("td"), s = I(t), this.h();
-    },
-    l(h) {
-      l = v(h, "TD", { title: !0, class: !0 });
-      var j = x(l);
-      s = N(j, t), j.forEach(g), this.h();
-    },
-    h() {
-      var h;
-      d(l, "title", i = /*display*/
-      e[14](
-        /*item*/
-        (h = e[36].row) == null ? void 0 : h[
-          /*c*/
-          e[39]
-        ]
-      )), d(l, "class", "svelte-m7gf6j");
-    },
-    m(h, j) {
-      _e(h, l, j), o(l, s);
-    },
-    p(h, j) {
-      var M, _;
-      j[0] & /*pageRows, selectedColumns*/
-      12288 && t !== (t = /*display*/
-      h[14](
-        /*item*/
-        (M = h[36].row) == null ? void 0 : M[
-          /*c*/
-          h[39]
-        ]
-      ) + "") && te(s, t), j[0] & /*pageRows, selectedColumns*/
-      12288 && i !== (i = /*display*/
-      h[14](
-        /*item*/
-        (_ = h[36].row) == null ? void 0 : _[
-          /*c*/
-          h[39]
-        ]
-      )) && d(l, "title", i);
-    },
-    d(h) {
-      h && g(l);
-    }
-  };
-}
-function Et(e) {
-  let l, t, s, i, u, h, j, M;
-  function _() {
-    return (
-      /*click_handler*/
-      e[27](
-        /*item*/
-        e[36]
-      )
-    );
-  }
-  let m = pe(
-    /*selectedColumns*/
-    e[12]
-  ), y = [];
-  for (let c = 0; c < m.length; c += 1)
-    y[c] = kt(ft(e, m, c));
-  return {
-    c() {
-      l = p("tr"), t = p("td"), s = p("button"), i = ct("svg"), u = ct("path");
-      for (let c = 0; c < y.length; c += 1)
-        y[c].c();
-      this.h();
-    },
-    l(c) {
-      l = v(c, "TR", {});
-      var w = x(l);
-      t = v(w, "TD", { class: !0 });
-      var E = x(t);
-      s = v(E, "BUTTON", { class: !0, title: !0 });
-      var Y = x(s);
-      i = at(Y, "svg", { viewBox: !0, class: !0 });
-      var J = x(i);
-      u = at(J, "path", { d: !0 }), x(u).forEach(g), J.forEach(g), Y.forEach(g), E.forEach(g);
-      for (let P = 0; P < y.length; P += 1)
-        y[P].l(w);
-      w.forEach(g), this.h();
-    },
-    h() {
-      d(u, "d", "M2 19h24M4 18V13m4 5V7m4 11v-4m4 4V3m4 15V9m4 9v-7"), d(i, "viewBox", "0 0 28 22"), d(i, "class", "svelte-m7gf6j"), d(s, "class", "spectrum-button svelte-m7gf6j"), d(s, "title", h = `Open spectrum ${/*item*/
-      e[36].index + 1}`), d(t, "class", "spectrum-column svelte-m7gf6j");
-    },
-    m(c, w) {
-      _e(c, l, w), o(l, t), o(t, s), o(s, i), o(i, u);
-      for (let E = 0; E < y.length; E += 1)
-        y[E] && y[E].m(l, null);
-      j || (M = me(s, "click", _), j = !0);
-    },
-    p(c, w) {
-      if (e = c, w[0] & /*pageRows*/
-      8192 && h !== (h = `Open spectrum ${/*item*/
-      e[36].index + 1}`) && d(s, "title", h), w[0] & /*display, pageRows, selectedColumns*/
-      28672) {
-        m = pe(
-          /*selectedColumns*/
-          e[12]
-        );
-        let E;
-        for (E = 0; E < m.length; E += 1) {
-          const Y = ft(e, m, E);
-          y[E] ? y[E].p(Y, w) : (y[E] = kt(Y), y[E].c(), y[E].m(l, null));
-        }
-        for (; E < y.length; E += 1)
-          y[E].d(1);
-        y.length = m.length;
-      }
-    },
-    d(c) {
-      c && g(l), Pe(y, c), j = !1, M();
-    }
-  };
-}
-function Mt(e) {
-  let l, t = (
-    /*visible*/
-    e[2] !== !1 && vt(e)
-  );
-  return {
-    c() {
-      t && t.c(), l = it();
-    },
-    l(s) {
-      t && t.l(s), l = it();
-    },
-    m(s, i) {
-      t && t.m(s, i), _e(s, l, i);
-    },
-    p(s, i) {
-      /*visible*/
-      s[2] !== !1 ? t ? t.p(s, i) : (t = vt(s), t.c(), t.m(l.parentNode, l)) : t && (t.d(1), t = null);
-    },
-    i: ot,
-    o: ot,
-    d(s) {
-      s && g(l), t && t.d(s);
-    }
-  };
-}
-function Tt(e, l) {
-  const t = Array.isArray(l.mz) ? l.mz.map(Number) : [], s = Array.isArray(l.intensity) ? l.intensity.map(Number) : [], i = t.map((L, C) => {
-    var K;
-    return {
-      x: L,
-      y: (K = s[C]) !== null && K !== void 0 ? K : 0,
-      index: C
-    };
-  }).filter((L) => Number.isFinite(L.x) && Number.isFinite(L.y)), u = e.document.querySelector("#plot-root"), h = e.document.querySelector("#peak-body"), j = e.document.querySelector("#reset-zoom");
-  if (!u || !h || !j) return;
-  const M = 900, _ = 540, m = 72, y = 32, c = 30, w = 62, E = i.length ? Math.min(...i.map((L) => L.x)) : 0, Y = i.length ? Math.max(...i.map((L) => L.x)) : 1, J = Math.max(1, Y - E), P = [Math.max(0, E - J * 0.03), Y + J * 0.06];
-  let T = [...P], ae = null, k = null, A = null;
-  const Q = (L) => {
-    var C;
-    ae = L, V(), (C = e.document.querySelector(`[data-row="${L}"]`)) === null || C === void 0 || C.scrollIntoView({ block: "nearest" });
-  }, V = () => {
-    const L = i.filter((r) => r.x >= T[0] && r.x <= T[1]), C = Math.max(1, ...L.map((r) => Math.max(0, r.y))) * 1.08, K = (r) => m + (r - T[0]) / (T[1] - T[0]) * (M - m - y), be = (r) => _ - w - Math.max(0, r) / C * (_ - c - w);
-    let B = "";
-    for (let r = 0; r <= 5; r++) {
-      const S = m + r / 5 * (M - m - y), G = c + r / 5 * (_ - c - w);
-      B += `<line x1="${S}" y1="${c}" x2="${S}" y2="${_ - w}" class="grid"/><text x="${S}" y="${_ - w + 26}" text-anchor="middle">${(T[0] + r / 5 * (T[1] - T[0])).toFixed(1)}</text><line x1="${m}" y1="${G}" x2="${M - y}" y2="${G}" class="grid"/><text x="${m - 10}" y="${G + 4}" text-anchor="end">${(C * (1 - r / 5)).toFixed(C < 10 ? 1 : 0)}</text>`;
-    }
-    const ge = L.map((r) => `<line data-peak="${r.index}" x1="${K(r.x)}" y1="${_ - w}" x2="${K(r.x)}" y2="${be(r.y)}" class="peak ${ae === r.index ? "selected" : ""}"><title>m/z ${r.x} · intensity ${r.y}</title></line>`).join("");
-    u.innerHTML = `<svg id="spectrum-svg" viewBox="0 0 ${M} ${_}"><style>text{font:13px system-ui;fill:#667085}.grid{stroke:#e4e7ec}.peak{stroke:#7c3aed;stroke-width:2;cursor:pointer}.peak:hover,.peak.selected{stroke:#e11d48;stroke-width:4}.axis{stroke:#344054;stroke-width:1.5}.axis-title{font-weight:600;fill:#344054}.selection{fill:#7c3aed22;stroke:#7c3aed;stroke-dasharray:5 3;pointer-events:none}</style>${B}<line x1="${m}" y1="${_ - w}" x2="${M - y}" y2="${_ - w}" class="axis"/><line x1="${m}" y1="${c}" x2="${m}" y2="${_ - w}" class="axis"/>${ge}<rect id="drag-box" x="${m}" y="${c}" width="0" height="${_ - c - w}" class="selection"/><text x="${(m + M - y) / 2}" y="${_ - 12}" text-anchor="middle" class="axis-title">m/z</text><text transform="translate(17 ${(c + _ - w) / 2}) rotate(-90)" text-anchor="middle" class="axis-title">Intensity</text></svg>`, h.innerHTML = i.map((r) => `<tr data-row="${r.index}" class="${ae === r.index ? "selected" : ""}"><td><button data-button="${r.index}">${r.x.toFixed(5)}</button></td><td>${r.y.toLocaleString()}</td></tr>`).join(""), u.querySelectorAll("[data-peak]").forEach((r) => r.addEventListener("click", (S) => {
-      S.stopPropagation(), Q(Number(r.dataset.peak));
-    })), h.querySelectorAll("[data-button]").forEach((r) => r.addEventListener("click", () => Q(Number(r.dataset.button))));
-    const q = u.querySelector("#spectrum-svg");
-    if (!q) return;
-    const le = (r) => {
-      const S = q.getBoundingClientRect();
-      return Math.min(M - y, Math.max(m, (r.clientX - S.left) / S.width * M));
-    };
-    q.addEventListener("pointerdown", (r) => {
-      k = le(r), A = k, q.setPointerCapture(r.pointerId);
-    }), q.addEventListener("pointermove", (r) => {
-      if (k === null) return;
-      A = le(r);
-      const S = q.querySelector("#drag-box");
-      S && (S.setAttribute("x", String(Math.min(k, A))), S.setAttribute("width", String(Math.abs(A - k))));
-    }), q.addEventListener("pointerup", () => {
-      const r = k !== null && A !== null && Math.abs(A - k) > 8;
-      if (r) {
-        const S = (G) => T[0] + (G - m) / (M - m - y) * (T[1] - T[0]);
-        T = [S(Math.min(k, A)), S(Math.max(k, A))];
-      }
-      if (k = null, A = null, r) V();
-      else {
-        const S = q.querySelector("#drag-box");
-        S == null || S.setAttribute("width", "0");
-      }
-    });
-  };
-  j.onclick = () => {
-    T = [...P], k = null, A = null, V();
-  }, V();
-}
-function At(e, l, t) {
-  let s, i, u, h, j, M, _, m, y, { value: c = null } = l, { page_size: w = 20 } = l, { label: E = "MS Entity Dataset" } = l, { visible: Y = !0 } = l, { elem_id: J = "" } = l, { elem_classes: P = [] } = l, { gradio: T = void 0 } = l, ae = "", k = 0, A = [], Q = "", V = null;
-  const L = (n) => String(n ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"), C = (n) => n == null ? "—" : typeof n == "object" ? JSON.stringify(n) : String(n), K = (n, z) => {
-    var W, oe, Z, $, re, ne;
-    return String((ne = (re = ($ = (Z = (oe = (W = n == null ? void 0 : n.Name) !== null && W !== void 0 ? W : n == null ? void 0 : n.name) !== null && oe !== void 0 ? oe : n == null ? void 0 : n.TITLE) !== null && Z !== void 0 ? Z : n == null ? void 0 : n.Title) !== null && $ !== void 0 ? $ : n == null ? void 0 : n.ID) !== null && re !== void 0 ? re : n == null ? void 0 : n.id) !== null && ne !== void 0 ? ne : `Spectrum ${z + 1}`);
-  };
-  function be(n) {
-    t(12, A = A.includes(n) ? A.filter((z) => z !== n) : s.filter((z) => z === n || A.includes(z)));
-  }
-  function B(n) {
-    const z = Number.parseInt(n, 10);
-    Number.isFinite(z) && t(6, k = Math.min(m, Math.max(1, z)) - 1);
-  }
-  function ge(n) {
-    var z, W, oe, Z;
-    const $ = (z = h[n]) !== null && z !== void 0 ? z : { mz: [], intensity: [] }, re = (W = u[n]) !== null && W !== void 0 ? W : {};
-    if ((!V || V.closed) && (V = window.open("", "msentity-spectrum-viewer", "popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes")), !V) return;
-    const ne = K(re, n), ke = s.map((Ee) => `<div><dt>${L(Ee)}</dt><dd>${L(C(re[Ee]))}</dd></div>`).join("");
-    V.document.body.innerHTML = `<main><header><div><span class="eyebrow">MSENTITY · SPECTRUM ${n + 1}</span><h1>${L(ne)}</h1></div><div class="actions"><span>${(Z = (oe = $ == null ? void 0 : $.mz) === null || oe === void 0 ? void 0 : oe.length) !== null && Z !== void 0 ? Z : 0} peaks</span><button id="reset-zoom">Reset zoom</button></div></header><div class="workspace"><section class="plot" id="plot-root"></section><aside><h2>Peaks</h2><div class="peak-scroll"><table><thead><tr><th>m/z</th><th>Intensity</th></tr></thead><tbody id="peak-body"></tbody></table></div></aside></div><section class="metadata"><h2>Metadata</h2><dl>${ke}</dl></section></main>`;
-    const de = V.document.createElement("style");
-    de.textContent = "*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#101828;font-family:Inter,system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:28px}header{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:#7c3aed}h1{margin:5px 0 0;font-size:26px}h2{font-size:16px;margin:0 0 12px}.actions{display:flex;gap:12px;align-items:center;color:#667085}.actions button{border:1px solid #d0d5dd;border-radius:8px;background:white;padding:7px 11px;cursor:pointer}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.plot,aside,.metadata{background:white;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 1px 3px #10182812}.plot{padding:8px;touch-action:none}.plot svg{display:block;width:100%;height:auto;user-select:none}aside{padding:16px;min-width:0}.peak-scroll{max-height:535px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{position:sticky;top:0;background:#fff;text-align:right;padding:6px;border-bottom:1px solid #e4e7ec}td{text-align:right;padding:3px 6px;border-bottom:1px solid #f2f4f7}td button{width:100%;border:0;background:none;color:#6941c6;text-align:right;cursor:pointer;padding:3px}tr:hover,tr.selected{background:#fff1f2}tr.selected button{color:#e11d48;font-weight:700}.metadata{padding:18px;margin-top:16px}.metadata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}.metadata dt{font-size:12px;color:#667085}.metadata dd{margin:0;overflow-wrap:anywhere}@media(max-width:850px){main{padding:14px}.workspace{grid-template-columns:1fr}.peak-scroll{max-height:260px}header{align-items:start;flex-direction:column}}";
-    const se = V.document.createElement("title");
-    se.textContent = `${ne} · Mass spectrum`, V.document.head.replaceChildren(se, de), Tt(V, $), V.focus(), T == null || T.dispatch("select", { index: n, metadata: re });
-  }
-  const q = (n) => t(12, A = n.currentTarget.checked ? [...s] : []), le = (n) => be(n);
-  function r() {
-    ae = this.value, t(5, ae);
-  }
-  const S = () => {
-    t(6, k = 0);
-  }, G = (n) => ge(n.index), Te = () => t(6, k--, k), ie = (n) => B(n.currentTarget.value), Se = (n) => n.key === "Enter" && B(n.currentTarget.value), ue = () => t(6, k++, k);
-  return e.$$set = (n) => {
-    "value" in n && t(0, c = n.value), "page_size" in n && t(18, w = n.page_size), "label" in n && t(1, E = n.label), "visible" in n && t(2, Y = n.visible), "elem_id" in n && t(3, J = n.elem_id), "elem_classes" in n && t(4, P = n.elem_classes), "gradio" in n && t(19, T = n.gradio);
-  }, e.$$.update = () => {
-    e.$$.dirty[0] & /*value*/
-    1 && t(7, s = Array.isArray(c == null ? void 0 : c.columns) ? c.columns.map(String) : []), e.$$.dirty[0] & /*columns*/
-    128 && t(22, i = JSON.stringify(s)), e.$$.dirty[0] & /*nextColumnsKey, columnsKey, columns*/
-    5243008 && i !== Q && (t(20, Q = i), t(12, A = [...s]), t(6, k = 0)), e.$$.dirty[0] & /*value*/
-    1 && t(8, u = Array.isArray(c == null ? void 0 : c.rows) ? c.rows : []), e.$$.dirty[0] & /*value*/
-    1 && (h = Array.isArray(c == null ? void 0 : c.spectra) ? c.spectra : []), e.$$.dirty[0] & /*page_size*/
-    262144 && t(10, j = Number.isInteger(w) && w > 0 ? w : 20), e.$$.dirty[0] & /*query*/
-    32 && t(21, M = ae.trim().toLocaleLowerCase()), e.$$.dirty[0] & /*rows, normalizedQuery, columns*/
-    2097536 && t(11, _ = u.map((n, z) => ({ row: n, index: z })).filter(({ row: n }) => !M || s.some((z) => {
-      var W;
-      return String((W = n == null ? void 0 : n[z]) !== null && W !== void 0 ? W : "").toLocaleLowerCase().includes(M);
-    }))), e.$$.dirty[0] & /*filteredRows, effectivePageSize*/
-    3072 && t(9, m = Math.max(1, Math.ceil(_.length / j))), e.$$.dirty[0] & /*page, pageCount*/
-    576 && k >= m && t(6, k = m - 1), e.$$.dirty[0] & /*filteredRows, page, effectivePageSize*/
-    3136 && t(13, y = _.slice(k * j, (k + 1) * j));
-  }, [
-    c,
-    E,
-    Y,
-    J,
-    P,
-    ae,
-    k,
-    s,
-    u,
-    m,
-    j,
-    _,
-    A,
-    y,
-    C,
-    be,
-    B,
-    ge,
-    w,
-    T,
-    Q,
-    M,
-    i,
-    q,
-    le,
-    r,
-    S,
-    G,
-    Te,
-    ie,
-    Se,
-    ue
-  ];
-}
-class Nt extends xt {
-  constructor(l) {
-    super(), wt(
-      this,
-      l,
-      At,
-      Mt,
-      St,
-      {
-        value: 0,
-        page_size: 18,
-        label: 1,
-        visible: 2,
-        elem_id: 3,
-        elem_classes: 4,
-        gradio: 19
-      },
-      null,
-      [-1, -1]
-    );
-  }
-}
-export {
-  Nt as default
+import { A as e, C as t, D as n, E as r, F as i, I as a, M as o, N as s, O as c, P as l, S as u, T as d, _ as f, a as p, b as m, c as h, f as g, g as _, h as v, i as y, j as b, k as x, l as S, m as C, n as ee, o as te, r as w, s as ne, t as T, u as re, v as E, w as D, x as O, y as k } from "./index-client-O2MRzaMB.js";
+//#region frontend/node_modules/@gradio/theme/dist/src/colors.js
+var A = [
+	{
+		color: "red",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "green",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "blue",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "yellow",
+		primary: 500,
+		secondary: 100
+	},
+	{
+		color: "purple",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "teal",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "orange",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "cyan",
+		primary: 600,
+		secondary: 100
+	},
+	{
+		color: "lime",
+		primary: 500,
+		secondary: 100
+	},
+	{
+		color: "pink",
+		primary: 600,
+		secondary: 100
+	}
+], j = {
+	inherit: "inherit",
+	current: "currentColor",
+	transparent: "transparent",
+	black: "#000",
+	white: "#fff",
+	slate: {
+		50: "#f8fafc",
+		100: "#f1f5f9",
+		200: "#e2e8f0",
+		300: "#cbd5e1",
+		400: "#94a3b8",
+		500: "#64748b",
+		600: "#475569",
+		700: "#334155",
+		800: "#1e293b",
+		900: "#0f172a",
+		950: "#020617"
+	},
+	gray: {
+		50: "#f9fafb",
+		100: "#f3f4f6",
+		200: "#e5e7eb",
+		300: "#d1d5db",
+		400: "#9ca3af",
+		500: "#6b7280",
+		600: "#4b5563",
+		700: "#374151",
+		800: "#1f2937",
+		900: "#111827",
+		950: "#030712"
+	},
+	zinc: {
+		50: "#fafafa",
+		100: "#f4f4f5",
+		200: "#e4e4e7",
+		300: "#d4d4d8",
+		400: "#a1a1aa",
+		500: "#71717a",
+		600: "#52525b",
+		700: "#3f3f46",
+		800: "#27272a",
+		900: "#18181b",
+		950: "#09090b"
+	},
+	neutral: {
+		50: "#fafafa",
+		100: "#f5f5f5",
+		200: "#e5e5e5",
+		300: "#d4d4d4",
+		400: "#a3a3a3",
+		500: "#737373",
+		600: "#525252",
+		700: "#404040",
+		800: "#262626",
+		900: "#171717",
+		950: "#0a0a0a"
+	},
+	stone: {
+		50: "#fafaf9",
+		100: "#f5f5f4",
+		200: "#e7e5e4",
+		300: "#d6d3d1",
+		400: "#a8a29e",
+		500: "#78716c",
+		600: "#57534e",
+		700: "#44403c",
+		800: "#292524",
+		900: "#1c1917",
+		950: "#0c0a09"
+	},
+	red: {
+		50: "#fef2f2",
+		100: "#fee2e2",
+		200: "#fecaca",
+		300: "#fca5a5",
+		400: "#f87171",
+		500: "#ef4444",
+		600: "#dc2626",
+		700: "#b91c1c",
+		800: "#991b1b",
+		900: "#7f1d1d",
+		950: "#450a0a"
+	},
+	orange: {
+		50: "#fff7ed",
+		100: "#ffedd5",
+		200: "#fed7aa",
+		300: "#fdba74",
+		400: "#fb923c",
+		500: "#f97316",
+		600: "#ea580c",
+		700: "#c2410c",
+		800: "#9a3412",
+		900: "#7c2d12",
+		950: "#431407"
+	},
+	amber: {
+		50: "#fffbeb",
+		100: "#fef3c7",
+		200: "#fde68a",
+		300: "#fcd34d",
+		400: "#fbbf24",
+		500: "#f59e0b",
+		600: "#d97706",
+		700: "#b45309",
+		800: "#92400e",
+		900: "#78350f",
+		950: "#451a03"
+	},
+	yellow: {
+		50: "#fefce8",
+		100: "#fef9c3",
+		200: "#fef08a",
+		300: "#fde047",
+		400: "#facc15",
+		500: "#eab308",
+		600: "#ca8a04",
+		700: "#a16207",
+		800: "#854d0e",
+		900: "#713f12",
+		950: "#422006"
+	},
+	lime: {
+		50: "#f7fee7",
+		100: "#ecfccb",
+		200: "#d9f99d",
+		300: "#bef264",
+		400: "#a3e635",
+		500: "#84cc16",
+		600: "#65a30d",
+		700: "#4d7c0f",
+		800: "#3f6212",
+		900: "#365314",
+		950: "#1a2e05"
+	},
+	green: {
+		50: "#f0fdf4",
+		100: "#dcfce7",
+		200: "#bbf7d0",
+		300: "#86efac",
+		400: "#4ade80",
+		500: "#22c55e",
+		600: "#16a34a",
+		700: "#15803d",
+		800: "#166534",
+		900: "#14532d",
+		950: "#052e16"
+	},
+	emerald: {
+		50: "#ecfdf5",
+		100: "#d1fae5",
+		200: "#a7f3d0",
+		300: "#6ee7b7",
+		400: "#34d399",
+		500: "#10b981",
+		600: "#059669",
+		700: "#047857",
+		800: "#065f46",
+		900: "#064e3b",
+		950: "#022c22"
+	},
+	teal: {
+		50: "#f0fdfa",
+		100: "#ccfbf1",
+		200: "#99f6e4",
+		300: "#5eead4",
+		400: "#2dd4bf",
+		500: "#14b8a6",
+		600: "#0d9488",
+		700: "#0f766e",
+		800: "#115e59",
+		900: "#134e4a",
+		950: "#042f2e"
+	},
+	cyan: {
+		50: "#ecfeff",
+		100: "#cffafe",
+		200: "#a5f3fc",
+		300: "#67e8f9",
+		400: "#22d3ee",
+		500: "#06b6d4",
+		600: "#0891b2",
+		700: "#0e7490",
+		800: "#155e75",
+		900: "#164e63",
+		950: "#083344"
+	},
+	sky: {
+		50: "#f0f9ff",
+		100: "#e0f2fe",
+		200: "#bae6fd",
+		300: "#7dd3fc",
+		400: "#38bdf8",
+		500: "#0ea5e9",
+		600: "#0284c7",
+		700: "#0369a1",
+		800: "#075985",
+		900: "#0c4a6e",
+		950: "#082f49"
+	},
+	blue: {
+		50: "#eff6ff",
+		100: "#dbeafe",
+		200: "#bfdbfe",
+		300: "#93c5fd",
+		400: "#60a5fa",
+		500: "#3b82f6",
+		600: "#2563eb",
+		700: "#1d4ed8",
+		800: "#1e40af",
+		900: "#1e3a8a",
+		950: "#172554"
+	},
+	indigo: {
+		50: "#eef2ff",
+		100: "#e0e7ff",
+		200: "#c7d2fe",
+		300: "#a5b4fc",
+		400: "#818cf8",
+		500: "#6366f1",
+		600: "#4f46e5",
+		700: "#4338ca",
+		800: "#3730a3",
+		900: "#312e81",
+		950: "#1e1b4b"
+	},
+	violet: {
+		50: "#f5f3ff",
+		100: "#ede9fe",
+		200: "#ddd6fe",
+		300: "#c4b5fd",
+		400: "#a78bfa",
+		500: "#8b5cf6",
+		600: "#7c3aed",
+		700: "#6d28d9",
+		800: "#5b21b6",
+		900: "#4c1d95",
+		950: "#2e1065"
+	},
+	purple: {
+		50: "#faf5ff",
+		100: "#f3e8ff",
+		200: "#e9d5ff",
+		300: "#d8b4fe",
+		400: "#c084fc",
+		500: "#a855f7",
+		600: "#9333ea",
+		700: "#7e22ce",
+		800: "#6b21a8",
+		900: "#581c87",
+		950: "#3b0764"
+	},
+	fuchsia: {
+		50: "#fdf4ff",
+		100: "#fae8ff",
+		200: "#f5d0fe",
+		300: "#f0abfc",
+		400: "#e879f9",
+		500: "#d946ef",
+		600: "#c026d3",
+		700: "#a21caf",
+		800: "#86198f",
+		900: "#701a75",
+		950: "#4a044e"
+	},
+	pink: {
+		50: "#fdf2f8",
+		100: "#fce7f3",
+		200: "#fbcfe8",
+		300: "#f9a8d4",
+		400: "#f472b6",
+		500: "#ec4899",
+		600: "#db2777",
+		700: "#be185d",
+		800: "#9d174d",
+		900: "#831843",
+		950: "#500724"
+	},
+	rose: {
+		50: "#fff1f2",
+		100: "#ffe4e6",
+		200: "#fecdd3",
+		300: "#fda4af",
+		400: "#fb7185",
+		500: "#f43f5e",
+		600: "#e11d48",
+		700: "#be123c",
+		800: "#9f1239",
+		900: "#881337",
+		950: "#4c0519"
+	}
 };
+A.reduce((e, { color: t, primary: n, secondary: r }) => ({
+	...e,
+	[t]: {
+		primary: j[t][n],
+		secondary: j[t][r]
+	}
+}), {});
+//#endregion
+//#region frontend/node_modules/svelte/src/store/index-client.js
+function M(t) {
+	let n, r = e((e) => {
+		let r = !1, i = t.subscribe((t) => {
+			n = t, r && e();
+		});
+		return r = !0, i;
+	});
+	function i() {
+		return m() ? (r(), n) : b(t);
+	}
+	return "set" in t ? {
+		get current() {
+			return i();
+		},
+		set current(e) {
+			t.set(e);
+		}
+	} : { get current() {
+		return i();
+	} };
+}
+var N = [
+	"label",
+	"info",
+	"placeholder",
+	"description",
+	"title",
+	"value"
+], P = /* @__PURE__ */ "elem_id.elem_classes.visible.interactive.server_fns.server.id.target.theme_mode.version.root.autoscroll.max_file_size.formatter.client.load_component.scale.min_width.theme.padding.loading_status.label.show_label.validation_error.show_progress.api_prefix.container.attached_events.register_component.unregister_component.dispatcher".split(".");
+function F(e) {
+	return typeof e == "string" && e.includes("__i18n__");
+}
+var ie = class {
+	load_component;
+	#e = c(r({}));
+	get shared() {
+		return E(this.#e);
+	}
+	set shared(e) {
+		n(this.#e, e, !0);
+	}
+	#t = c(r({}));
+	get props() {
+		return E(this.#t);
+	}
+	set props(e) {
+		n(this.#t, e, !0);
+	}
+	#n = c((e) => e);
+	get i18n() {
+		return E(this.#n);
+	}
+	set i18n(e) {
+		n(this.#n, e, !0);
+	}
+	i18n_store;
+	_i18n_from_store;
+	translatable_props = {};
+	dispatcher;
+	last_update = null;
+	shared_props = P;
+	mounted = !1;
+	old_value;
+	register_component;
+	unregister_component;
+	set_data_callback;
+	get_data_callback;
+	registered_id = null;
+	last_shared_props;
+	last_props;
+	constructor(e, t) {
+		for (let t in e.shared_props) this.shared[t] = e.shared_props[t];
+		for (let t in e.props) t !== "i18n_store" && (this.props[t] = e.props[t]);
+		if (t) for (let e in t) this.props[e] === void 0 && (this.props[e] = t[e]);
+		this.i18n = this.props.i18n ?? ((e) => e), this.i18n_store = e.props.i18n_store, this._i18n_from_store = this.i18n_store ? M(this.i18n_store) : void 0;
+		for (let t of N) this.shared[t] = this._translate_and_store("shared", t, e.shared_props[t]), this.props[t] = this._translate_and_store("props", t, e.props[t]);
+		this.load_component = this.shared.load_component, this.register_component = this.shared.register_component || (() => {}), this.unregister_component = this.shared.unregister_component || (() => {}), this.dispatcher = this.shared.dispatcher || (() => {}), this.set_data_callback = this.set_data.bind(this), this.get_data_callback = this.get_data.bind(this), this.register_component(this.shared.id, this.set_data_callback, this.get_data_callback), this.registered_id = this.shared.id, this.last_shared_props = e.shared_props, this.last_props = e.props, u(() => {
+			let t = e.shared_props.id;
+			if (this.last_shared_props !== e.shared_props) {
+				for (let t in e.shared_props) {
+					let n = e.shared_props[t];
+					n !== void 0 && (this._is_i18n_managed(`shared.${t}`, n) || (this.shared[t] = n));
+				}
+				this.last_shared_props = e.shared_props;
+			}
+			if (this.last_props !== e.props) {
+				for (let t in e.props) {
+					if (t === "i18n_store") continue;
+					let n = e.props[t];
+					n !== void 0 && (this._is_i18n_managed(`props.${t}`, n) || (this.props[t] = n));
+				}
+				this.last_props = e.props;
+			}
+			this.registered_id !== null && this.registered_id !== t && this.unregister_component(this.registered_id, this.set_data_callback), this.register_component(t, this.set_data_callback, this.get_data_callback), this.registered_id = t, k(() => {
+				this.shared.id = t;
+			});
+		}), u(() => () => {
+			this.registered_id !== null && this.unregister_component(this.registered_id, this.set_data_callback);
+		}), u(() => {
+			if (this.i18n_store) return this.i18n_store.subscribe(() => {
+				for (let [e, t] of Object.entries(this.translatable_props)) {
+					let [n, r] = e.split("."), i = this.i18n(t);
+					n === "shared" ? this.shared[r] = i : this.props[r] = i;
+				}
+			});
+		});
+	}
+	_is_i18n_managed(e, t) {
+		let n = this.translatable_props[e];
+		return n ? t === n || (delete this.translatable_props[e], !1) : !1;
+	}
+	_translate_and_store(e, t, n) {
+		if (typeof n != "string") return n;
+		let r = this.i18n(n);
+		return r !== n && (this.translatable_props[`${e}.${t}`] = n), r;
+	}
+	live_i18n = (e) => (this._i18n_from_store?.current, this.i18n(e));
+	dispatch(e, t) {
+		this.dispatcher(this.shared.id, e, t);
+	}
+	async get_data() {
+		return l(this.props);
+	}
+	update(e) {
+		this.set_data(e);
+	}
+	set_data(e) {
+		for (let t in e) {
+			let n = e[t], r = F(n) ? this._translate_and_store(this.shared_props.includes(t) ? "shared" : "props", t, n) : n;
+			if (this.shared_props.includes(t)) {
+				let e = t;
+				this.shared[e] = r;
+				continue;
+			}
+			this.props[t] = r;
+		}
+	}
+	watch_for_change() {
+		u(() => {
+			this.mounted ||= (this.old_value = this.props.value, !0), this.old_value != this.props.value && (this.old_value = this.props.value, this.dispatch("change"));
+		});
+	}
+}, I = /* @__PURE__ */ new Set([
+	"$$slots",
+	"$$events",
+	"$$legacy"
+]), ae = _("<div class=\"label svelte-r41nsf\"> </div>"), oe = _("<label class=\"svelte-r41nsf\"><input type=\"checkbox\" class=\"svelte-r41nsf\"/> </label>"), se = _("<th class=\"svelte-r41nsf\"> </th>"), ce = _("<td class=\"svelte-r41nsf\"> </td>"), le = _("<tr class=\"svelte-r41nsf\"><td class=\"spectrum-column svelte-r41nsf\"><button class=\"spectrum-button svelte-r41nsf\"><svg viewBox=\"0 0 28 22\" class=\"svelte-r41nsf\"><path d=\"M2 19h24M4 18V13m4 5V7m4 11v-4m4 4V3m4 15V9m4 9v-7\"></path></svg></button></td><!></tr>"), ue = _("<tr class=\"svelte-r41nsf\"><td class=\"empty svelte-r41nsf\">No spectra match this search.</td></tr>"), de = _("<div><div class=\"toolbar svelte-r41nsf\"><div><!><div class=\"summary svelte-r41nsf\"> </div></div><div class=\"tools svelte-r41nsf\"><details class=\"svelte-r41nsf\"><summary class=\"svelte-r41nsf\">Columns</summary><div class=\"column-menu svelte-r41nsf\"><label class=\"all svelte-r41nsf\"><input type=\"checkbox\" class=\"svelte-r41nsf\"/>All columns</label><!></div></details><label class=\"search svelte-r41nsf\"><span class=\"svelte-r41nsf\">Search current page</span><input placeholder=\"Filter current page…\" class=\"svelte-r41nsf\"/></label></div></div> <div class=\"table-wrap svelte-r41nsf\"><table class=\"svelte-r41nsf\"><thead><tr><th class=\"spectrum-column svelte-r41nsf\">Spectrum</th><!></tr></thead><tbody class=\"svelte-r41nsf\"></tbody></table></div> <div class=\"pagination svelte-r41nsf\"><span class=\"svelte-r41nsf\"> </span><div class=\"page-controls svelte-r41nsf\"><button class=\"svelte-r41nsf\">‹</button><span class=\"svelte-r41nsf\"><input type=\"number\" min=\"1\" class=\"svelte-r41nsf\"/> </span><button class=\"svelte-r41nsf\">›</button></div><span class=\"svelte-r41nsf\"> </span></div></div>");
+function L(e, l) {
+	s(l, !0);
+	let m = new ie(T(l, I));
+	m.watch_for_change();
+	let _ = c(""), b = c(r([])), k = c(""), A = null, j = c(!1), M = x(() => m.props.value), N = x(() => Array.isArray(E(M) === null || E(M) === void 0 ? void 0 : E(M).columns) ? E(M).columns.map(String) : []);
+	u(() => {
+		let e = JSON.stringify(E(N));
+		e !== E(k) && (n(k, e, !0), n(b, [...E(N)], !0));
+	});
+	let P = x(() => Array.isArray(E(M) === null || E(M) === void 0 ? void 0 : E(M).rows) ? E(M).rows : []), F = x(() => Array.isArray(E(M) === null || E(M) === void 0 ? void 0 : E(M).spectra) ? E(M).spectra : []), L = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).page) ? E(M).page : 0), R = x(() => m.props.page_size ?? 20), z = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).row_offset) ? E(M).row_offset : E(L) * E(R)), B = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).total_rows) ? E(M).total_rows : E(P).length), fe = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).page_size) ? E(M).page_size : Number.isInteger(E(R)) && E(R) > 0 ? E(R) : 20), V = x(() => E(_).trim().toLocaleLowerCase()), H = x(() => E(P).map((e, t) => ({
+		row: e,
+		index: t
+	})).filter(({ row: e }) => !E(V) || E(N).some((t) => String(e?.[t] ?? "").toLocaleLowerCase().includes(E(V))))), U = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).total_pages) ? E(M).total_pages : Math.max(1, Math.ceil(E(B) / E(fe)))), pe = x(() => E(H));
+	u(() => {
+		(E(M) === null || E(M) === void 0 ? void 0 : E(M).page) !== void 0 && n(j, !1);
+	});
+	let W = (e) => String(e ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#039;"), me = (e) => e == null ? "—" : typeof e == "object" ? JSON.stringify(e) : String(e), G = (e, t) => String(e?.Name ?? e?.name ?? e?.TITLE ?? e?.Title ?? e?.ID ?? e?.id ?? `Spectrum ${t + 1}`);
+	function he(e) {
+		n(b, E(b).includes(e) ? E(b).filter((t) => t !== e) : E(N).filter((t) => t === e || E(b).includes(t)), !0);
+	}
+	function K(e) {
+		let t = Math.min(E(U) - 1, Math.max(0, e));
+		t === E(L) || E(j) || (n(j, !0), m.props.value = Object.assign(Object.assign({}, E(M)), { _page_request: t }), m.dispatch("page_request", { page: t }));
+	}
+	function ge(e) {
+		let t = Number.parseInt(e, 10);
+		Number.isFinite(t) && K(t - 1);
+	}
+	function _e(e, t) {
+		let n = Array.isArray(t.mz) ? t.mz.map(Number) : [], r = Array.isArray(t.intensity) ? t.intensity.map(Number) : [], i = n.map((e, t) => ({
+			x: e,
+			y: r[t] ?? 0,
+			index: t
+		})).filter((e) => Number.isFinite(e.x) && Number.isFinite(e.y)), a = e.document.querySelector("#plot-root"), o = e.document.querySelector("#peak-body"), s = e.document.querySelector("#reset-zoom");
+		if (!a || !o || !s) return;
+		let c = i.length ? Math.min(...i.map((e) => e.x)) : 0, l = i.length ? Math.max(...i.map((e) => e.x)) : 1, u = Math.max(1, l - c), d = [Math.max(0, c - u * .03), l + u * .06], f = [...d], p = null, m = null, h = null, g = (t) => {
+			var n;
+			p = t, _(), (n = e.document.querySelector(`[data-row="${t}"]`)) == null || n.scrollIntoView({ block: "nearest" });
+		}, _ = () => {
+			let e = i.filter((e) => e.x >= f[0] && e.x <= f[1]), t = Math.max(1, ...e.map((e) => Math.max(0, e.y))) * 1.08, n = (e) => 72 + (e - f[0]) / (f[1] - f[0]) * 796, r = (e) => 478 - Math.max(0, e) / t * 448, s = "";
+			for (let e = 0; e <= 5; e++) {
+				let n = 72 + e / 5 * 796, r = 30 + e / 5 * 448;
+				s += `<line x1="${n}" y1="30" x2="${n}" y2="478" class="grid"/><text x="${n}" y="504" text-anchor="middle">${(f[0] + e / 5 * (f[1] - f[0])).toFixed(1)}</text><line x1="72" y1="${r}" x2="868" y2="${r}" class="grid"/><text x="62" y="${r + 4}" text-anchor="end">${(t * (1 - e / 5)).toFixed(+(t < 10))}</text>`;
+			}
+			let c = e.map((e) => `<line data-peak="${e.index}" x1="${n(e.x)}" y1="478" x2="${n(e.x)}" y2="${r(e.y)}" class="peak ${p === e.index ? "selected" : ""}"><title>m/z ${e.x} · intensity ${e.y}</title></line>`).join("");
+			a.innerHTML = `<svg id="spectrum-svg" viewBox="0 0 900 540"><style>text{font:13px system-ui;fill:#667085}.grid{stroke:#e4e7ec}.peak{stroke:#7c3aed;stroke-width:2;cursor:pointer}.peak:hover,.peak.selected{stroke:#e11d48;stroke-width:4}.axis{stroke:#344054;stroke-width:1.5}.axis-title{font-weight:600;fill:#344054}.selection{fill:#7c3aed22;stroke:#7c3aed;stroke-dasharray:5 3;pointer-events:none}</style>${s}<line x1="72" y1="478" x2="868" y2="478" class="axis"/><line x1="72" y1="30" x2="72" y2="478" class="axis"/>${c}<rect id="drag-box" x="72" y="30" width="0" height="448" class="selection"/><text x="470" y="528" text-anchor="middle" class="axis-title">m/z</text><text transform="translate(17 254) rotate(-90)" text-anchor="middle" class="axis-title">Intensity</text></svg>`, o.innerHTML = i.map((e) => `<tr data-row="${e.index}" class="${p === e.index ? "selected" : ""}"><td><button data-button="${e.index}">${e.x.toFixed(5)}</button></td><td>${e.y.toLocaleString()}</td></tr>`).join(""), a.querySelectorAll("[data-peak]").forEach((e) => e.addEventListener("click", (t) => {
+				t.stopPropagation(), g(Number(e.dataset.peak));
+			})), o.querySelectorAll("[data-button]").forEach((e) => e.addEventListener("click", () => g(Number(e.dataset.button))));
+			let l = a.querySelector("#spectrum-svg");
+			if (!l) return;
+			let u = (e) => {
+				let t = l.getBoundingClientRect();
+				return Math.min(868, Math.max(72, (e.clientX - t.left) / t.width * 900));
+			};
+			l.addEventListener("pointerdown", (e) => {
+				m = u(e), h = m, l.setPointerCapture(e.pointerId);
+			}), l.addEventListener("pointermove", (e) => {
+				if (m === null) return;
+				h = u(e);
+				let t = l.querySelector("#drag-box");
+				t && (t.setAttribute("x", String(Math.min(m, h))), t.setAttribute("width", String(Math.abs(h - m))));
+			}), l.addEventListener("pointerup", () => {
+				let e = m !== null && h !== null && Math.abs(h - m) > 8;
+				if (e) {
+					let e = (e) => f[0] + (e - 72) / 796 * (f[1] - f[0]);
+					f = [e(Math.min(m, h)), e(Math.max(m, h))];
+				}
+				m = null, h = null, e ? _() : l.querySelector("#drag-box")?.setAttribute("width", "0");
+			});
+		};
+		s.onclick = () => {
+			f = [...d], m = null, h = null, _();
+		}, _();
+	}
+	function ve(e) {
+		let t = E(F)[e] ?? {
+			mz: [],
+			intensity: []
+		}, n = E(P)[e] ?? {};
+		if ((!A || A.closed) && (A = window.open("", "msentity-spectrum-viewer", "popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes")), !A) return;
+		let r = E(z) + e, i = G(n, r), a = E(N).map((e) => `<div><dt>${W(e)}</dt><dd>${W(me(n[e]))}</dd></div>`).join("");
+		A.document.body.innerHTML = `<main><header><div><span class="eyebrow">MSENTITY · SPECTRUM ${r + 1}</span><h1>${W(i)}</h1></div><div class="actions"><span>${t?.mz?.length ?? 0} peaks</span><button id="reset-zoom">Reset zoom</button></div></header><div class="workspace"><section class="plot" id="plot-root"></section><aside><h2>Peaks</h2><div class="peak-scroll"><table><thead><tr><th>m/z</th><th>Intensity</th></tr></thead><tbody id="peak-body"></tbody></table></div></aside></div><section class="metadata"><h2>Metadata</h2><dl>${a}</dl></section></main>`;
+		let o = A.document.createElement("style");
+		o.textContent = "*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#101828;font-family:Inter,system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:28px}header{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:#7c3aed}h1{margin:5px 0 0;font-size:26px}h2{font-size:16px;margin:0 0 12px}.actions{display:flex;gap:12px;align-items:center;color:#667085}.actions button{border:1px solid #d0d5dd;border-radius:8px;background:white;padding:7px 11px;cursor:pointer}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.plot,aside,.metadata{background:white;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 1px 3px #10182812}.plot{padding:8px;touch-action:none}.plot svg{display:block;width:100%;height:auto;user-select:none}aside{padding:16px;min-width:0}.peak-scroll{max-height:535px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{position:sticky;top:0;background:#fff;text-align:right;padding:6px;border-bottom:1px solid #e4e7ec}td{text-align:right;padding:3px 6px;border-bottom:1px solid #f2f4f7}td button{width:100%;border:0;background:none;color:#6941c6;text-align:right;cursor:pointer;padding:3px}tr:hover,tr.selected{background:#fff1f2}tr.selected button{color:#e11d48;font-weight:700}.metadata{padding:18px;margin-top:16px}.metadata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}.metadata dt{font-size:12px;color:#667085}.metadata dd{margin:0;overflow-wrap:anywhere}@media(max-width:850px){main{padding:14px}.workspace{grid-template-columns:1fr}.peak-scroll{max-height:260px}header{align-items:start;flex-direction:column}}";
+		let s = A.document.createElement("title");
+		s.textContent = `${i} · Mass spectrum`, A.document.head.replaceChildren(s, o), _e(A, t), A.focus(), m.dispatch("select", {
+			index: r,
+			metadata: n
+		});
+	}
+	var q = v(), J = D(q), Y = (e) => {
+		var r = de();
+		let o;
+		var s = t(r), c = t(s), l = t(c), u = (e) => {
+			var n = ae(), r = t(n, !0);
+			a(n), O(() => g(r, m.props.label)), C(e, n);
+		};
+		re(l, (e) => {
+			m.props.label && e(u);
+		});
+		var v = d(l), x = t(v);
+		a(v), a(c);
+		var T = d(c), D = t(T), k = d(t(D)), A = t(k), F = t(A);
+		w(F), i(), a(A);
+		var ie = d(A);
+		h(ie, 17, () => E(N), S, (e, n) => {
+			var r = oe(), i = t(r);
+			w(i);
+			var o = d(i, 1, !0);
+			a(r), O((e) => {
+				p(i, e), g(o, E(n));
+			}, [() => E(b).includes(E(n))]), f("change", i, () => he(E(n))), C(e, r);
+		}), a(k), a(D);
+		var I = d(D), R = d(t(I));
+		w(R), a(I), a(T), a(s);
+		var V = d(s, 2), H = t(V), W = t(H), G = t(W), _e = d(t(G));
+		h(_e, 17, () => E(b), S, (e, n) => {
+			var r = se(), i = t(r, !0);
+			a(r), O(() => g(i, E(n))), C(e, r);
+		}), a(G), a(W);
+		var q = d(W);
+		h(q, 21, () => E(pe), S, (e, n) => {
+			var r = le(), i = t(r), o = t(i);
+			a(i);
+			var s = d(i);
+			h(s, 17, () => E(b), S, (e, r) => {
+				var i = ce(), o = t(i, !0);
+				a(i), O((e, t) => {
+					y(i, "title", e), g(o, t);
+				}, [() => me(E(n).row?.[E(r)]), () => me(E(n).row?.[E(r)])]), C(e, i);
+			}), a(r), O(() => y(o, "title", `Open spectrum ${E(n).index + 1}`)), f("click", o, () => ve(E(n).index)), C(e, r);
+		}, (e) => {
+			var n = ue(), r = t(n);
+			a(n), O(() => y(r, "colspan", E(b).length + 1)), C(e, n);
+		}), a(q), a(H), a(V);
+		var J = d(V, 2), Y = t(J), ye = t(Y);
+		a(Y);
+		var X = d(Y), Z = t(X), Q = d(Z), $ = t(Q);
+		w($);
+		var be = d($);
+		a(Q);
+		var xe = d(Q);
+		a(X);
+		var Se = d(X), Ce = t(Se, !0);
+		a(Se), a(J), a(r), O((e, t) => {
+			y(r, "id", m.shared.elem_id ?? ""), o = ne(r, 1, `msentity-viewer ${e ?? ""}`, "svelte-r41nsf", o, { invisible: m.shared.visible === "hidden" }), g(x, `${t ?? ""} spectra · ${E(b).length ?? ""}/${E(N).length ?? ""} columns${E(M)?.description ? ` · ${E(M).description}` : ""}`), p(F, E(b).length === E(N).length), g(ye, `${E(P).length ? E(z) + 1 : 0}–${E(z) + E(P).length} of ${E(B) ?? ""}`), Z.disabled = E(L) === 0 || E(j), y($, "max", E(U)), te($, E(L) + 1), $.disabled = E(j), g(be, ` / ${E(U) ?? ""}`), xe.disabled = E(L) >= E(U) - 1 || E(j), g(Ce, E(j) ? "Loading…" : `${E(fe)} rows/page`);
+		}, [() => (m.shared.elem_classes ?? []).join(" "), () => E(B).toLocaleString()]), f("change", F, (e) => n(b, e.currentTarget.checked ? [...E(N)] : [], !0)), ee(R, () => E(_), (e) => n(_, e)), f("click", Z, () => K(E(L) - 1)), f("change", $, (e) => ge(e.currentTarget.value)), f("keydown", $, (e) => e.key === "Enter" && ge(e.currentTarget.value)), f("click", xe, () => K(E(L) + 1)), C(e, r);
+	};
+	re(J, (e) => {
+		m.shared.visible !== !1 && e(Y);
+	}), C(e, q), o();
+}
+//#endregion
+export { L as default };

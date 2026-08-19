@@ -5,6 +5,7 @@ from datetime import date, datetime
 from typing import Any
 
 from gradio.components.base import Component
+from gradio.context import get_blocks_context
 
 
 def _json_value(value: Any) -> Any:
@@ -38,13 +39,84 @@ class MSEntityViewer(Component):
     browser window and switches that window to the selected mass spectrum.
     """
 
-    EVENTS = ["change", "select"]
+    EVENTS = ["change", "select", "page_request"]
 
-    def __init__(self, value: Any = None, *, page_size: int = 20, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        value: Any = None,
+        *,
+        page_size: int = 20,
+        label: str | None = None,
+        **kwargs: Any,
+    ) -> None:
         if isinstance(page_size, bool) or not isinstance(page_size, int) or page_size < 1:
             raise ValueError("page_size must be a positive integer")
         self.page_size = page_size
-        super().__init__(value=value, **kwargs)
+        self._dataset: Any = None
+        super().__init__(value=value, label=label, **kwargs)
+        if get_blocks_context() is not None:
+            self.page_request(
+                self._load_page,
+                inputs=self,
+                outputs=self,
+                queue=False,
+                show_progress="hidden",
+                api_visibility="private",
+            )
+
+    def _load_page(self, payload: Any) -> dict[str, Any]:
+        if self._dataset is None:
+            return self._empty_page()
+        requested = payload.get("_page_request", 0) if isinstance(payload, dict) else 0
+        try:
+            page = max(0, int(requested))
+        except (TypeError, ValueError):
+            page = 0
+        return self._serialize_page(self._dataset, page)
+
+    def _empty_page(self) -> dict[str, Any]:
+        return {
+            "columns": [], "rows": [], "spectra": [], "page": 0,
+            "page_size": self.page_size, "total_rows": 0, "total_pages": 1,
+            "row_offset": 0, "description": "", "attributes": {}, "tags": [],
+        }
+
+    def _serialize_page(self, dataset: Any, page: int) -> dict[str, Any]:
+        total_rows = len(dataset)
+        total_pages = max(1, math.ceil(total_rows / self.page_size))
+        page = min(max(0, page), total_pages - 1)
+        start = page * self.page_size
+        stop = min(start + self.page_size, total_rows)
+
+        # MSDataset slicing creates a view. Only metadata and peaks belonging to
+        # the requested page are materialized and converted to JSON.
+        page_view = dataset[start:stop]
+        metadata = page_view.metadata.reset_index(drop=True)
+        rows = [
+            {str(key): _json_value(cell) for key, cell in row.items()}
+            for row in metadata.to_dict(orient="records")
+        ]
+        spectra = [
+            {
+                "index": start + local_index,
+                "mz": _json_value(spectrum.mz),
+                "intensity": _json_value(spectrum.intensity),
+            }
+            for local_index, spectrum in enumerate(page_view.peaks)
+        ]
+        return {
+            "columns": [str(column) for column in metadata.columns],
+            "rows": rows,
+            "spectra": spectra,
+            "page": page,
+            "page_size": self.page_size,
+            "total_rows": total_rows,
+            "total_pages": total_pages,
+            "row_offset": start,
+            "description": dataset.description,
+            "attributes": _json_value(dataset.attributes),
+            "tags": _json_value(dataset.tags),
+        }
 
     def preprocess(self, payload: Any) -> Any:
         return payload
@@ -66,30 +138,8 @@ class MSEntityViewer(Component):
 
         if not isinstance(value, MSDataset):
             raise TypeError("value must be an msentity.MSDataset, a compatible dict, or None")
-
-        metadata = value.metadata.reset_index(drop=True)
-        rows = [
-            {str(key): _json_value(cell) for key, cell in row.items()}
-            for row in metadata.to_dict(orient="records")
-        ]
-        spectra = []
-        for index, spectrum in enumerate(value.peaks):
-            spectra.append(
-                {
-                    "index": index,
-                    "mz": _json_value(spectrum.mz),
-                    "intensity": _json_value(spectrum.intensity),
-                }
-            )
-
-        return {
-            "columns": [str(column) for column in metadata.columns],
-            "rows": rows,
-            "spectra": spectra,
-            "description": value.description,
-            "attributes": _json_value(value.attributes),
-            "tags": _json_value(value.tags),
-        }
+        self._dataset = value
+        return self._serialize_page(value, 0)
 
     def api_info(self) -> dict[str, Any]:
         return {"type": "object", "description": "Serialized msentity dataset."}

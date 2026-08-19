@@ -1,24 +1,32 @@
 <script lang="ts">
-  import type { Gradio } from "@gradio/utils";
-  export let value:any=null; export let page_size=20; export let label:string|null="MS Entity Dataset";
-  export let visible:boolean|"hidden"=true; export let elem_id=""; export let elem_classes:string[]=[];
-  export let gradio:Gradio<{change:any;select:any}>|undefined=undefined;
+  import { Gradio } from "@gradio/utils";
+  interface ViewerProps { value:any; page_size:number; label?:string|null }
+  interface ViewerEvents { change:any; select:any; page_request:any }
+  const incoming=$props();
+  const gradio=new Gradio<ViewerEvents,ViewerProps>(incoming);
+  gradio.watch_for_change();
   type Spectrum={index?:number;mz?:number[];intensity?:number[]};
-  let query="",page=0,selectedColumns:string[]=[],columnsKey="",spectrumWindow:Window|null=null;
-  $: columns=Array.isArray(value?.columns)?value.columns.map(String):[];
-  $: nextColumnsKey=JSON.stringify(columns);
-  $: if(nextColumnsKey!==columnsKey){columnsKey=nextColumnsKey;selectedColumns=[...columns];page=0}
-  $: rows=Array.isArray(value?.rows)?value.rows:[]; $: spectra=Array.isArray(value?.spectra)?value.spectra:[];
-  $: effectivePageSize=Number.isInteger(page_size)&&page_size>0?page_size:20;
-  $: normalizedQuery=query.trim().toLocaleLowerCase();
-  $: filteredRows=rows.map((row:any,index:number)=>({row,index})).filter(({row}:any)=>!normalizedQuery||columns.some((c:string)=>String(row?.[c]??"").toLocaleLowerCase().includes(normalizedQuery)));
-  $: pageCount=Math.max(1,Math.ceil(filteredRows.length/effectivePageSize)); $: if(page>=pageCount)page=pageCount-1;
-  $: pageRows=filteredRows.slice(page*effectivePageSize,(page+1)*effectivePageSize);
+  let query=$state(""),selectedColumns=$state<string[]>([]),columnsKey=$state(""),spectrumWindow:Window|null=null,loadingPage=$state(false);
+  const value=$derived(gradio.props.value);
+  const columns=$derived(Array.isArray(value?.columns)?value.columns.map(String):[]);
+  $effect(()=>{const key=JSON.stringify(columns);if(key!==columnsKey){columnsKey=key;selectedColumns=[...columns]}});
+  const rows=$derived(Array.isArray(value?.rows)?value.rows:[]),spectra=$derived(Array.isArray(value?.spectra)?value.spectra:[]);
+  const page=$derived(Number.isInteger(value?.page)?value.page:0);
+  const configuredPageSize=$derived(gradio.props.page_size??20);
+  const rowOffset=$derived(Number.isInteger(value?.row_offset)?value.row_offset:page*configuredPageSize);
+  const totalRows=$derived(Number.isInteger(value?.total_rows)?value.total_rows:rows.length);
+  const effectivePageSize=$derived(Number.isInteger(value?.page_size)?value.page_size:Number.isInteger(configuredPageSize)&&configuredPageSize>0?configuredPageSize:20);
+  const normalizedQuery=$derived(query.trim().toLocaleLowerCase());
+  const filteredRows=$derived(rows.map((row:any,index:number)=>({row,index})).filter(({row}:any)=>!normalizedQuery||columns.some((c:string)=>String(row?.[c]??"").toLocaleLowerCase().includes(normalizedQuery))));
+  const pageCount=$derived(Number.isInteger(value?.total_pages)?value.total_pages:Math.max(1,Math.ceil(totalRows/effectivePageSize)));
+  const pageRows=$derived(filteredRows);
+  $effect(()=>{if(value?.page!==undefined)loadingPage=false});
   const esc=(v:unknown)=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
   const display=(v:unknown)=>v==null?"—":typeof v==="object"?JSON.stringify(v):String(v);
   const titleFor=(row:any,i:number)=>String(row?.Name??row?.name??row?.TITLE??row?.Title??row?.ID??row?.id??`Spectrum ${i+1}`);
   function toggleColumn(c:string){selectedColumns=selectedColumns.includes(c)?selectedColumns.filter(x=>x!==c):columns.filter((x:string)=>x===c||selectedColumns.includes(x))}
-  function goToPage(raw:string){const n=Number.parseInt(raw,10);if(Number.isFinite(n))page=Math.min(pageCount,Math.max(1,n))-1}
+  function requestPage(requested:number){const target=Math.min(pageCount-1,Math.max(0,requested));if(target===page||loadingPage)return;loadingPage=true;gradio.props.value={...value,_page_request:target};gradio.dispatch("page_request",{page:target})}
+  function goToPage(raw:string){const n=Number.parseInt(raw,10);if(Number.isFinite(n))requestPage(n-1)}
 
   function setupSpectrum(target:Window,spectrum:Spectrum){
     const mz=Array.isArray(spectrum.mz)?spectrum.mz.map(Number):[],ints=Array.isArray(spectrum.intensity)?spectrum.intensity.map(Number):[];
@@ -41,17 +49,17 @@
   }
   function openSpectrum(index:number){
     const spectrum=spectra[index]??{mz:[],intensity:[]},row=rows[index]??{};if(!spectrumWindow||spectrumWindow.closed)spectrumWindow=window.open("","msentity-spectrum-viewer","popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes");if(!spectrumWindow)return;
-    const title=titleFor(row,index),metadata=columns.map((c:string)=>`<div><dt>${esc(c)}</dt><dd>${esc(display(row[c]))}</dd></div>`).join("");
-    spectrumWindow.document.body.innerHTML=`<main><header><div><span class="eyebrow">MSENTITY · SPECTRUM ${index+1}</span><h1>${esc(title)}</h1></div><div class="actions"><span>${spectrum?.mz?.length??0} peaks</span><button id="reset-zoom">Reset zoom</button></div></header><div class="workspace"><section class="plot" id="plot-root"></section><aside><h2>Peaks</h2><div class="peak-scroll"><table><thead><tr><th>m/z</th><th>Intensity</th></tr></thead><tbody id="peak-body"></tbody></table></div></aside></div><section class="metadata"><h2>Metadata</h2><dl>${metadata}</dl></section></main>`;
+    const globalIndex=rowOffset+index,title=titleFor(row,globalIndex),metadata=columns.map((c:string)=>`<div><dt>${esc(c)}</dt><dd>${esc(display(row[c]))}</dd></div>`).join("");
+    spectrumWindow.document.body.innerHTML=`<main><header><div><span class="eyebrow">MSENTITY · SPECTRUM ${globalIndex+1}</span><h1>${esc(title)}</h1></div><div class="actions"><span>${spectrum?.mz?.length??0} peaks</span><button id="reset-zoom">Reset zoom</button></div></header><div class="workspace"><section class="plot" id="plot-root"></section><aside><h2>Peaks</h2><div class="peak-scroll"><table><thead><tr><th>m/z</th><th>Intensity</th></tr></thead><tbody id="peak-body"></tbody></table></div></aside></div><section class="metadata"><h2>Metadata</h2><dl>${metadata}</dl></section></main>`;
     const style=spectrumWindow.document.createElement("style");style.textContent=`*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#101828;font-family:Inter,system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:28px}header{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:#7c3aed}h1{margin:5px 0 0;font-size:26px}h2{font-size:16px;margin:0 0 12px}.actions{display:flex;gap:12px;align-items:center;color:#667085}.actions button{border:1px solid #d0d5dd;border-radius:8px;background:white;padding:7px 11px;cursor:pointer}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.plot,aside,.metadata{background:white;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 1px 3px #10182812}.plot{padding:8px;touch-action:none}.plot svg{display:block;width:100%;height:auto;user-select:none}aside{padding:16px;min-width:0}.peak-scroll{max-height:535px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{position:sticky;top:0;background:#fff;text-align:right;padding:6px;border-bottom:1px solid #e4e7ec}td{text-align:right;padding:3px 6px;border-bottom:1px solid #f2f4f7}td button{width:100%;border:0;background:none;color:#6941c6;text-align:right;cursor:pointer;padding:3px}tr:hover,tr.selected{background:#fff1f2}tr.selected button{color:#e11d48;font-weight:700}.metadata{padding:18px;margin-top:16px}.metadata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}.metadata dt{font-size:12px;color:#667085}.metadata dd{margin:0;overflow-wrap:anywhere}@media(max-width:850px){main{padding:14px}.workspace{grid-template-columns:1fr}.peak-scroll{max-height:260px}header{align-items:start;flex-direction:column}}`;
-    const t=spectrumWindow.document.createElement("title");t.textContent=`${title} · Mass spectrum`;spectrumWindow.document.head.replaceChildren(t,style);setupSpectrum(spectrumWindow,spectrum);spectrumWindow.focus();gradio?.dispatch("select",{index,metadata:row});
+    const t=spectrumWindow.document.createElement("title");t.textContent=`${title} · Mass spectrum`;spectrumWindow.document.head.replaceChildren(t,style);setupSpectrum(spectrumWindow,spectrum);spectrumWindow.focus();gradio.dispatch("select",{index:globalIndex,metadata:row});
   }
 </script>
 
-{#if visible!==false}<div id={elem_id} class:invisible={visible==="hidden"} class="msentity-viewer {elem_classes.join(' ')}">
-  <div class="toolbar"><div>{#if label}<div class="label">{label}</div>{/if}<div class="summary">{rows.length.toLocaleString()} spectra · {selectedColumns.length}/{columns.length} columns{value?.description?` · ${value.description}`:""}</div></div><div class="tools"><details><summary>Columns</summary><div class="column-menu"><label class="all"><input type="checkbox" checked={selectedColumns.length===columns.length} on:change={(e)=>selectedColumns=e.currentTarget.checked?[...columns]:[]}/>All columns</label>{#each columns as c}<label><input type="checkbox" checked={selectedColumns.includes(c)} on:change={()=>toggleColumn(c)}/>{c}</label>{/each}</div></details><label class="search"><span>Search</span><input bind:value={query} on:input={()=>{page=0}} placeholder="Filter metadata…"/></label></div></div>
+{#if gradio.shared.visible!==false}<div id={gradio.shared.elem_id??""} class:invisible={gradio.shared.visible==="hidden"} class="msentity-viewer {(gradio.shared.elem_classes??[]).join(' ')}">
+  <div class="toolbar"><div>{#if gradio.props.label}<div class="label">{gradio.props.label}</div>{/if}<div class="summary">{totalRows.toLocaleString()} spectra · {selectedColumns.length}/{columns.length} columns{value?.description?` · ${value.description}`:""}</div></div><div class="tools"><details><summary>Columns</summary><div class="column-menu"><label class="all"><input type="checkbox" checked={selectedColumns.length===columns.length} on:change={(e)=>selectedColumns=e.currentTarget.checked?[...columns]:[]}/>All columns</label>{#each columns as c}<label><input type="checkbox" checked={selectedColumns.includes(c)} on:change={()=>toggleColumn(c)}/>{c}</label>{/each}</div></details><label class="search"><span>Search current page</span><input bind:value={query} placeholder="Filter current page…"/></label></div></div>
   <div class="table-wrap"><table><thead><tr><th class="spectrum-column">Spectrum</th>{#each selectedColumns as c}<th>{c}</th>{/each}</tr></thead><tbody>{#each pageRows as item}<tr><td class="spectrum-column"><button class="spectrum-button" on:click={()=>openSpectrum(item.index)} title={`Open spectrum ${item.index+1}`}><svg viewBox="0 0 28 22"><path d="M2 19h24M4 18V13m4 5V7m4 11v-4m4 4V3m4 15V9m4 9v-7"/></svg></button></td>{#each selectedColumns as c}<td title={display(item.row?.[c])}>{display(item.row?.[c])}</td>{/each}</tr>{:else}<tr><td colspan={selectedColumns.length+1} class="empty">No spectra match this search.</td></tr>{/each}</tbody></table></div>
-  <div class="pagination"><span>{filteredRows.length?page*effectivePageSize+1:0}–{Math.min((page+1)*effectivePageSize,filteredRows.length)} of {filteredRows.length}</span><div class="page-controls"><button on:click={()=>page--} disabled={page===0}>‹</button><span><input type="number" min="1" max={pageCount} value={page+1} on:change={(e)=>goToPage(e.currentTarget.value)} on:keydown={(e)=>e.key==="Enter"&&goToPage(e.currentTarget.value)}/> / {pageCount}</span><button on:click={()=>page++} disabled={page>=pageCount-1}>›</button></div><span>{effectivePageSize} rows/page</span></div>
+  <div class="pagination"><span>{rows.length?rowOffset+1:0}–{rowOffset+rows.length} of {totalRows}</span><div class="page-controls"><button on:click={()=>requestPage(page-1)} disabled={page===0||loadingPage}>‹</button><span><input type="number" min="1" max={pageCount} value={page+1} disabled={loadingPage} on:change={(e)=>goToPage(e.currentTarget.value)} on:keydown={(e)=>e.key==="Enter"&&goToPage(e.currentTarget.value)}/> / {pageCount}</span><button on:click={()=>requestPage(page+1)} disabled={page>=pageCount-1||loadingPage}>›</button></div><span>{loadingPage?"Loading…":`${effectivePageSize} rows/page`}</span></div>
 </div>{/if}
 
 <style>
