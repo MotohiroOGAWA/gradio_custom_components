@@ -1,6 +1,6 @@
-import { A as e, C as t, D as n, E as r, F as i, I as a, L as o, M as s, N as c, O as l, P as u, S as d, T as f, _ as p, a as m, b as h, c as g, d as _, g as v, h as y, i as b, j as x, k as S, l as C, n as ee, o as te, p as w, r as T, s as ne, t as E, u as D, v as O, w as k, x as A, y as j } from "./index-client-DMp6uzv8.js";
+import { A as e, C as t, D as n, E as r, F as i, I as a, M as o, N as s, O as c, P as l, S as u, T as d, _ as f, a as p, b as m, c as h, f as g, g as _, h as v, i as y, j as b, k as x, l as S, m as C, n as ee, o as te, r as ne, s as w, t as T, u as re, v as E, w as D, x as O, y as k } from "./index-client-CVlU5n3x.js";
 //#region frontend/node_modules/@gradio/theme/dist/src/colors.js
-var M = [
+var A = [
 	{
 		color: "red",
 		primary: 600,
@@ -51,7 +51,7 @@ var M = [
 		primary: 600,
 		secondary: 100
 	}
-], N = {
+], j = {
 	inherit: "inherit",
 	current: "currentColor",
 	transparent: "transparent",
@@ -344,76 +344,76 @@ var M = [
 		950: "#4c0519"
 	}
 };
-M.reduce((e, { color: t, primary: n, secondary: r }) => ({
+A.reduce((e, { color: t, primary: n, secondary: r }) => ({
 	...e,
 	[t]: {
-		primary: N[t][n],
-		secondary: N[t][r]
+		primary: j[t][n],
+		secondary: j[t][r]
 	}
 }), {});
 //#endregion
 //#region frontend/node_modules/svelte/src/store/index-client.js
-function P(e) {
-	let t, n = x((n) => {
-		let r = !1, i = e.subscribe((e) => {
-			t = e, r && n();
+function M(t) {
+	let n, r = e((e) => {
+		let r = !1, i = t.subscribe((t) => {
+			n = t, r && e();
 		});
 		return r = !0, i;
 	});
-	function r() {
-		return A() ? (n(), t) : s(e);
+	function i() {
+		return m() ? (r(), n) : b(t);
 	}
-	return "set" in e ? {
+	return "set" in t ? {
 		get current() {
-			return r();
+			return i();
 		},
-		set current(t) {
-			e.set(t);
+		set current(e) {
+			t.set(e);
 		}
 	} : { get current() {
-		return r();
+		return i();
 	} };
 }
-var F = [
+var N = [
 	"label",
 	"info",
 	"placeholder",
 	"description",
 	"title",
 	"value"
-], I = /* @__PURE__ */ "elem_id.elem_classes.visible.interactive.server_fns.server.id.target.theme_mode.version.root.autoscroll.max_file_size.formatter.client.load_component.scale.min_width.theme.padding.loading_status.label.show_label.validation_error.show_progress.api_prefix.container.attached_events.register_component.unregister_component.dispatcher".split(".");
-function L(e) {
+], P = /* @__PURE__ */ "elem_id.elem_classes.visible.interactive.server_fns.server.id.target.theme_mode.version.root.autoscroll.max_file_size.formatter.client.load_component.scale.min_width.theme.padding.loading_status.label.show_label.validation_error.show_progress.api_prefix.container.attached_events.register_component.unregister_component.dispatcher".split(".");
+function F(e) {
 	return typeof e == "string" && e.includes("__i18n__");
 }
-var re = class {
+var ie = class {
 	load_component;
-	#e = S(n({}));
+	#e = c(r({}));
 	get shared() {
-		return j(this.#e);
+		return E(this.#e);
 	}
 	set shared(e) {
-		l(this.#e, e, !0);
+		n(this.#e, e, !0);
 	}
-	#t = S(n({}));
+	#t = c(r({}));
 	get props() {
-		return j(this.#t);
+		return E(this.#t);
 	}
 	set props(e) {
-		l(this.#t, e, !0);
+		n(this.#t, e, !0);
 	}
-	#n = S((e) => e);
+	#n = c((e) => e);
 	get i18n() {
-		return j(this.#n);
+		return E(this.#n);
 	}
 	set i18n(e) {
-		l(this.#n, e, !0);
+		n(this.#n, e, !0);
 	}
 	i18n_store;
 	_i18n_from_store;
 	translatable_props = {};
 	dispatcher;
 	last_update = null;
-	shared_props = I;
+	shared_props = P;
 	mounted = !1;
 	old_value;
 	register_component;
@@ -423,13 +423,13 @@ var re = class {
 	registered_id = null;
 	last_shared_props;
 	last_props;
-	constructor(e, n) {
+	constructor(e, t) {
 		for (let t in e.shared_props) this.shared[t] = e.shared_props[t];
 		for (let t in e.props) t !== "i18n_store" && (this.props[t] = e.props[t]);
-		if (n) for (let e in n) this.props[e] === void 0 && (this.props[e] = n[e]);
-		this.i18n = this.props.i18n ?? ((e) => e), this.i18n_store = e.props.i18n_store, this._i18n_from_store = this.i18n_store ? P(this.i18n_store) : void 0;
-		for (let t of F) this.shared[t] = this._translate_and_store("shared", t, e.shared_props[t]), this.props[t] = this._translate_and_store("props", t, e.props[t]);
-		this.load_component = this.shared.load_component, this.register_component = this.shared.register_component || (() => {}), this.unregister_component = this.shared.unregister_component || (() => {}), this.dispatcher = this.shared.dispatcher || (() => {}), this.set_data_callback = this.set_data.bind(this), this.get_data_callback = this.get_data.bind(this), this.register_component(this.shared.id, this.set_data_callback, this.get_data_callback), this.registered_id = this.shared.id, this.last_shared_props = e.shared_props, this.last_props = e.props, t(() => {
+		if (t) for (let e in t) this.props[e] === void 0 && (this.props[e] = t[e]);
+		this.i18n = this.props.i18n ?? ((e) => e), this.i18n_store = e.props.i18n_store, this._i18n_from_store = this.i18n_store ? M(this.i18n_store) : void 0;
+		for (let t of N) this.shared[t] = this._translate_and_store("shared", t, e.shared_props[t]), this.props[t] = this._translate_and_store("props", t, e.props[t]);
+		this.load_component = this.shared.load_component, this.register_component = this.shared.register_component || (() => {}), this.unregister_component = this.shared.unregister_component || (() => {}), this.dispatcher = this.shared.dispatcher || (() => {}), this.set_data_callback = this.set_data.bind(this), this.get_data_callback = this.get_data.bind(this), this.register_component(this.shared.id, this.set_data_callback, this.get_data_callback), this.registered_id = this.shared.id, this.last_shared_props = e.shared_props, this.last_props = e.props, u(() => {
 			let t = e.shared_props.id;
 			if (this.last_shared_props !== e.shared_props) {
 				for (let t in e.shared_props) {
@@ -446,12 +446,12 @@ var re = class {
 				}
 				this.last_props = e.props;
 			}
-			this.registered_id !== null && this.registered_id !== t && this.unregister_component(this.registered_id, this.set_data_callback), this.register_component(t, this.set_data_callback, this.get_data_callback), this.registered_id = t, h(() => {
+			this.registered_id !== null && this.registered_id !== t && this.unregister_component(this.registered_id, this.set_data_callback), this.register_component(t, this.set_data_callback, this.get_data_callback), this.registered_id = t, k(() => {
 				this.shared.id = t;
 			});
-		}), t(() => () => {
+		}), u(() => () => {
 			this.registered_id !== null && this.unregister_component(this.registered_id, this.set_data_callback);
-		}), t(() => {
+		}), u(() => {
 			if (this.i18n_store) return this.i18n_store.subscribe(() => {
 				for (let [e, t] of Object.entries(this.translatable_props)) {
 					let [n, r] = e.split("."), i = this.i18n(t);
@@ -474,14 +474,14 @@ var re = class {
 		this.dispatcher(this.shared.id, e, t);
 	}
 	async get_data() {
-		return i(this.props);
+		return l(this.props);
 	}
 	update(e) {
 		this.set_data(e);
 	}
 	set_data(e) {
 		for (let t in e) {
-			let n = e[t], r = L(n) ? this._translate_and_store(this.shared_props.includes(t) ? "shared" : "props", t, n) : n;
+			let n = e[t], r = F(n) ? this._translate_and_store(this.shared_props.includes(t) ? "shared" : "props", t, n) : n;
 			if (this.shared_props.includes(t)) {
 				let e = t;
 				this.shared[e] = r;
@@ -491,48 +491,48 @@ var re = class {
 		}
 	}
 	watch_for_change() {
-		t(() => {
+		u(() => {
 			this.mounted ||= (this.old_value = this.props.value, !0), this.old_value != this.props.value && (this.old_value = this.props.value, this.dispatch("change"));
 		});
 	}
-}, R = /* @__PURE__ */ new Set([
+}, ae = /* @__PURE__ */ new Set([
 	"$$slots",
 	"$$events",
 	"$$legacy"
-]), ie = p("<div class=\"label svelte-r41nsf\"> </div>"), ae = p("<label class=\"svelte-r41nsf\"><input type=\"checkbox\" class=\"svelte-r41nsf\"/> </label>"), oe = p("<th class=\"svelte-r41nsf\"> </th>"), se = p("<td class=\"svelte-r41nsf\"> </td>"), ce = p("<tr class=\"svelte-r41nsf\"><td class=\"spectrum-column svelte-r41nsf\"><button class=\"spectrum-button svelte-r41nsf\"><svg viewBox=\"0 0 28 22\" class=\"svelte-r41nsf\"><path d=\"M2 19h24M4 18V13m4 5V7m4 11v-4m4 4V3m4 15V9m4 9v-7\"></path></svg></button></td><!></tr>"), le = p("<tr class=\"svelte-r41nsf\"><td class=\"empty svelte-r41nsf\">No spectra match this search.</td></tr>"), ue = p("<div><div class=\"toolbar svelte-r41nsf\"><div><!><div class=\"summary svelte-r41nsf\"> </div></div><div class=\"tools svelte-r41nsf\"><details class=\"svelte-r41nsf\"><summary class=\"svelte-r41nsf\">Columns</summary><div class=\"column-menu svelte-r41nsf\"><label class=\"all svelte-r41nsf\"><input type=\"checkbox\" class=\"svelte-r41nsf\"/>All columns</label><!></div></details><label class=\"search svelte-r41nsf\"><span class=\"svelte-r41nsf\">Search current page</span><input placeholder=\"Filter current page…\" class=\"svelte-r41nsf\"/></label></div></div> <div class=\"table-wrap svelte-r41nsf\"><table class=\"svelte-r41nsf\"><thead><tr><th class=\"spectrum-column svelte-r41nsf\">Spectrum</th><!></tr></thead><tbody class=\"svelte-r41nsf\"></tbody></table></div> <div class=\"pagination svelte-r41nsf\"><span class=\"svelte-r41nsf\"> </span><div class=\"page-controls svelte-r41nsf\"><button class=\"svelte-r41nsf\">‹</button><span class=\"svelte-r41nsf\"><input type=\"number\" min=\"1\" class=\"svelte-r41nsf\"/> </span><button class=\"svelte-r41nsf\">›</button></div><span class=\"svelte-r41nsf\"> </span></div></div>");
-function z(i, s) {
-	u(s, !0);
-	let p = new re(E(s, R));
-	p.watch_for_change();
-	let h = S(""), x = S(n([])), A = S(""), M = null, N = S(!1), P = e(() => p.props.value), F = e(() => Array.isArray(j(P) === null || j(P) === void 0 ? void 0 : j(P).columns) ? j(P).columns.map(String) : []);
-	t(() => {
-		let e = JSON.stringify(j(F));
-		if (e !== j(A)) {
-			l(A, e, !0);
-			let t = p.props.initial_columns;
-			l(x, Array.isArray(t) ? j(F).filter((e) => t.includes(e)) : [...j(F)], !0);
+]), oe = _("<div class=\"label svelte-r41nsf\"> </div>"), se = _("<button type=\"button\" class=\"column-option svelte-r41nsf\"><span>✓</span><span class=\"svelte-r41nsf\"> </span></button>"), ce = _("<th class=\"svelte-r41nsf\"> </th>"), le = _("<td class=\"svelte-r41nsf\"> </td>"), ue = _("<tr class=\"svelte-r41nsf\"><td class=\"row-column svelte-r41nsf\"> </td><td class=\"spectrum-column svelte-r41nsf\"><button class=\"spectrum-button svelte-r41nsf\"><svg viewBox=\"0 0 28 22\" class=\"svelte-r41nsf\"><path d=\"M2 19h24M4 18V13m4 5V7m4 11v-4m4 4V3m4 15V9m4 9v-7\"></path></svg></button></td><!></tr>"), de = _("<tr class=\"svelte-r41nsf\"><td class=\"empty svelte-r41nsf\">No spectra match this search.</td></tr>"), fe = _("<div><div class=\"toolbar svelte-r41nsf\"><div><!><div class=\"summary svelte-r41nsf\"> </div></div><div class=\"tools svelte-r41nsf\"><details class=\"svelte-r41nsf\"><summary class=\"svelte-r41nsf\">Columns</summary><div class=\"column-menu svelte-r41nsf\"><button type=\"button\" class=\"column-option all svelte-r41nsf\"><span>✓</span><span class=\"svelte-r41nsf\">All columns</span></button><!></div></details><label class=\"search svelte-r41nsf\"><span class=\"svelte-r41nsf\">Search current page</span><input placeholder=\"Filter current page…\" class=\"svelte-r41nsf\"/></label></div></div> <div class=\"table-wrap svelte-r41nsf\"><table class=\"svelte-r41nsf\"><thead><tr><th class=\"row-column svelte-r41nsf\">Row</th><th class=\"spectrum-column svelte-r41nsf\">Spectrum</th><!></tr></thead><tbody class=\"svelte-r41nsf\"></tbody></table></div> <div class=\"pagination svelte-r41nsf\"><span class=\"svelte-r41nsf\"> </span><div class=\"page-controls svelte-r41nsf\"><button class=\"svelte-r41nsf\">‹</button><span class=\"svelte-r41nsf\"><input type=\"number\" min=\"1\" class=\"svelte-r41nsf\"/> </span><button class=\"svelte-r41nsf\">›</button></div><span class=\"svelte-r41nsf\"> </span></div></div>");
+function I(e, l) {
+	s(l, !0);
+	let m = new ie(T(l, ae));
+	m.watch_for_change();
+	let _ = c(""), b = c(r([])), k = c(""), A = null, j = c(!1), M = x(() => m.props.value), N = x(() => Array.isArray(E(M) === null || E(M) === void 0 ? void 0 : E(M).columns) ? E(M).columns.map(String) : []);
+	u(() => {
+		let e = JSON.stringify(E(N));
+		if (e !== E(k)) {
+			n(k, e, !0);
+			let t = m.props.initial_columns;
+			n(b, Array.isArray(t) ? E(N).filter((e) => t.includes(e)) : [...E(N)], !0);
 		}
 	});
-	let I = e(() => Array.isArray(j(P) === null || j(P) === void 0 ? void 0 : j(P).rows) ? j(P).rows : []), L = e(() => Array.isArray(j(P) === null || j(P) === void 0 ? void 0 : j(P).spectra) ? j(P).spectra : []), z = e(() => Number.isInteger(j(P) === null || j(P) === void 0 ? void 0 : j(P).page) ? j(P).page : 0), B = e(() => p.props.page_size ?? 20), V = e(() => Number.isInteger(j(P) === null || j(P) === void 0 ? void 0 : j(P).row_offset) ? j(P).row_offset : j(z) * j(B)), H = e(() => Number.isInteger(j(P) === null || j(P) === void 0 ? void 0 : j(P).total_rows) ? j(P).total_rows : j(I).length), de = e(() => Number.isInteger(j(P) === null || j(P) === void 0 ? void 0 : j(P).page_size) ? j(P).page_size : Number.isInteger(j(B)) && j(B) > 0 ? j(B) : 20), U = e(() => j(h).trim().toLocaleLowerCase()), W = e(() => j(I).map((e, t) => ({
+	let P = x(() => Array.isArray(E(M) === null || E(M) === void 0 ? void 0 : E(M).rows) ? E(M).rows : []), F = x(() => Array.isArray(E(M) === null || E(M) === void 0 ? void 0 : E(M).spectra) ? E(M).spectra : []), I = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).page) ? E(M).page : 0), L = x(() => m.props.page_size ?? 20), R = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).row_offset) ? E(M).row_offset : E(I) * E(L)), z = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).total_rows) ? E(M).total_rows : E(P).length), pe = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).page_size) ? E(M).page_size : Number.isInteger(E(L)) && E(L) > 0 ? E(L) : 20), B = x(() => E(_).trim().toLocaleLowerCase()), V = x(() => E(P).map((e, t) => ({
 		row: e,
 		index: t
-	})).filter(({ row: e }) => !j(U) || j(F).some((t) => String(e?.[t] ?? "").toLocaleLowerCase().includes(j(U))))), G = e(() => Number.isInteger(j(P) === null || j(P) === void 0 ? void 0 : j(P).total_pages) ? j(P).total_pages : Math.max(1, Math.ceil(j(H) / j(de)))), fe = e(() => j(W)), K = (e, t) => typeof e == "number" ? `${e}px` : e || t, pe = e(() => K(p.props.width, "100%")), me = e(() => K(p.props.height, "auto"));
-	t(() => {
-		(j(P) === null || j(P) === void 0 ? void 0 : j(P).page) !== void 0 && l(N, !1);
+	})).filter(({ row: e }) => !E(B) || E(N).some((t) => String(e?.[t] ?? "").toLocaleLowerCase().includes(E(B))))), H = x(() => Number.isInteger(E(M) === null || E(M) === void 0 ? void 0 : E(M).total_pages) ? E(M).total_pages : Math.max(1, Math.ceil(E(z) / E(pe)))), me = x(() => E(V)), U = (e, t) => typeof e == "number" ? `${e}px` : e || t, he = x(() => U(m.props.width, "100%")), ge = x(() => U(m.props.height, "auto"));
+	u(() => {
+		(E(M) === null || E(M) === void 0 ? void 0 : E(M).page) !== void 0 && n(j, !1);
 	});
-	let q = (e) => String(e ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#039;"), J = (e) => e == null ? "—" : typeof e == "object" ? JSON.stringify(e) : String(e), he = (e, t) => String(e?.Name ?? e?.name ?? e?.TITLE ?? e?.Title ?? e?.ID ?? e?.id ?? `Spectrum ${t + 1}`);
-	function ge(e) {
-		l(x, j(x).includes(e) ? j(x).filter((t) => t !== e) : j(F).filter((t) => t === e || j(x).includes(t)), !0);
-	}
-	function Y(e) {
-		let t = Math.min(j(G) - 1, Math.max(0, e));
-		t === j(z) || j(N) || (l(N, !0), p.props.value = Object.assign(Object.assign({}, j(P)), { _page_request: t }), p.dispatch("page_request", { page: t }));
-	}
+	let W = (e) => String(e ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#039;"), G = (e) => e == null ? "—" : typeof e == "object" ? JSON.stringify(e) : String(e), K = (e, t) => String(e?.Name ?? e?.name ?? e?.TITLE ?? e?.Title ?? e?.ID ?? e?.id ?? `Spectrum ${t + 1}`);
 	function _e(e) {
-		let t = Number.parseInt(e, 10);
-		Number.isFinite(t) && Y(t - 1);
+		n(b, E(b).includes(e) ? E(b).filter((t) => t !== e) : E(N).filter((t) => t === e || E(b).includes(t)), !0);
 	}
-	function ve(e, t) {
+	function q(e) {
+		let t = Math.min(E(H) - 1, Math.max(0, e));
+		t === E(I) || E(j) || (n(j, !0), m.props.value = Object.assign(Object.assign({}, E(M)), { _page_request: t }), m.dispatch("page_request", { page: t }));
+	}
+	function ve(e) {
+		let t = Number.parseInt(e, 10);
+		Number.isFinite(t) && q(t - 1);
+	}
+	function ye(e, t) {
 		let n = Array.isArray(t.mz) ? t.mz.map(Number) : [], r = Array.isArray(t.intensity) ? t.intensity.map(Number) : [], i = n.map((e, t) => ({
 			x: e,
 			y: r[t] ?? 0,
@@ -585,86 +585,91 @@ function z(i, s) {
 			m = [...p], g = null, _ = null, S();
 		}, S();
 	}
-	function ye(e) {
-		let t = j(L)[e] ?? {
+	function be(e) {
+		let t = E(F)[e] ?? {
 			mz: [],
 			intensity: []
-		}, n = j(I)[e] ?? {};
-		if ((!M || M.closed) && (M = window.open("", "msentity-spectrum-viewer", "popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes")), !M) return;
-		let r = j(V) + e, i = he(n, r), a = j(F).map((e) => `<div><dt>${q(e)}</dt><dd>${q(J(n[e]))}</dd></div>`).join("");
-		M.document.body.innerHTML = `<main><header><div><span class="eyebrow">MSENTITY · SPECTRUM ${r + 1}</span><h1>${q(i)}</h1></div><div class="actions"><span>${t?.mz?.length ?? 0} peaks</span><button id="reset-zoom">Reset zoom</button></div></header><div class="workspace"><section class="plot" id="plot-root"></section><aside><h2>Peaks</h2><div class="peak-scroll"><table><thead><tr><th><button id="sort-mz">m/z ↑</button></th><th><button id="sort-intensity">Intensity</button></th></tr></thead><tbody id="peak-body"></tbody></table></div></aside></div><section class="metadata"><h2>Metadata</h2><dl>${a}</dl></section></main>`;
-		let o = M.document.createElement("style");
+		}, n = E(P)[e] ?? {};
+		if ((!A || A.closed) && (A = window.open("", "msentity-spectrum-viewer", "popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes")), !A) return;
+		let r = E(R) + e, i = K(n, r), a = E(N).map((e) => `<div><dt>${W(e)}</dt><dd>${W(G(n[e]))}</dd></div>`).join("");
+		A.document.body.innerHTML = `<main><header><div><span class="eyebrow">MSENTITY · SPECTRUM ${r + 1}</span><h1>${W(i)}</h1></div><div class="actions"><span>${t?.mz?.length ?? 0} peaks</span><button id="reset-zoom">Reset zoom</button></div></header><div class="workspace"><section class="plot" id="plot-root"></section><aside><h2>Peaks</h2><div class="peak-scroll"><table><thead><tr><th><button id="sort-mz">m/z ↑</button></th><th><button id="sort-intensity">Intensity</button></th></tr></thead><tbody id="peak-body"></tbody></table></div></aside></div><section class="metadata"><h2>Metadata</h2><dl>${a}</dl></section></main>`;
+		let o = A.document.createElement("style");
 		o.textContent = "*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#101828;font-family:Inter,system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:28px}header{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:#7c3aed}h1{margin:5px 0 0;font-size:26px}h2{font-size:16px;margin:0 0 12px}.actions{display:flex;gap:12px;align-items:center;color:#667085}.actions button{border:1px solid #d0d5dd;border-radius:8px;background:white;padding:7px 11px;cursor:pointer}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.plot,aside,.metadata{background:white;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 1px 3px #10182812}.plot{padding:8px;touch-action:none}.plot svg{display:block;width:100%;height:auto;user-select:none}aside{padding:16px;min-width:0}.peak-scroll{max-height:535px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{position:sticky;top:0;background:#fff;text-align:right;padding:0;border-bottom:1px solid #e4e7ec}th button{width:100%;border:0;background:#fff;padding:8px 6px;text-align:right;font-weight:650;color:#475467;cursor:pointer}th button:hover{background:#f9f5ff;color:#6941c6}td{text-align:right;padding:3px 6px;border-bottom:1px solid #f2f4f7}td button{width:100%;border:0;background:none;color:#6941c6;text-align:right;cursor:pointer;padding:3px}tr:hover,tr.selected{background:#fff1f2}tr.selected button{color:#e11d48;font-weight:700}.metadata{padding:18px;margin-top:16px}.metadata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}.metadata dt{font-size:12px;color:#667085}.metadata dd{margin:0;overflow-wrap:anywhere}@media(max-width:850px){main{padding:14px}.workspace{grid-template-columns:1fr}.peak-scroll{max-height:260px}header{align-items:start;flex-direction:column}}";
-		let s = M.document.createElement("title");
-		s.textContent = `${i} · Mass spectrum`, M.document.head.replaceChildren(s, o), ve(M, t), M.focus(), p.dispatch("select", {
+		let s = A.document.createElement("title");
+		s.textContent = `${i} · Mass spectrum`, A.document.head.replaceChildren(s, o), ye(A, t), A.focus(), m.dispatch("select", {
 			index: r,
 			metadata: n
 		});
 	}
-	var X = v(), Z = f(X), be = (e) => {
-		var t = ue();
-		let n;
-		var i = k(t), s = k(i), c = k(s), u = (e) => {
-			var t = ie(), n = k(t, !0);
-			o(t), d(() => w(n, p.props.label)), y(e, t);
+	var J = v(), Y = D(J), X = (e) => {
+		var r = fe();
+		let o;
+		var s = t(r), c = t(s), l = t(c), u = (e) => {
+			var n = oe(), r = t(n, !0);
+			a(n), O(() => g(r, m.props.label)), C(e, n);
 		};
-		_(c, (e) => {
-			p.props.label && e(u);
+		re(l, (e) => {
+			m.props.label && e(u);
 		});
-		var f = r(c), v = k(f);
-		o(f), o(s);
-		var S = r(s), E = k(S), A = r(k(E)), M = k(A), L = k(M);
-		T(L), a(), o(M);
-		var re = r(M);
-		C(re, 17, () => j(F), D, (e, t) => {
-			var n = ae(), i = k(n);
-			T(i);
-			var a = r(i, 1, !0);
-			o(n), d((e) => {
-				m(i, e), w(a, j(t));
-			}, [() => j(x).includes(j(t))]), O("change", i, () => ge(j(t))), y(e, n);
-		}), o(A), o(E);
-		var R = r(E), B = r(k(R));
-		T(B), o(R), o(S), o(i);
-		var U = r(i, 2), W = k(U), K = k(W), q = k(K), he = r(k(q));
-		C(he, 17, () => j(x), D, (e, t) => {
-			var n = oe(), r = k(n, !0);
-			o(n), d(() => w(r, j(t))), y(e, n);
-		}), o(q), o(K);
-		var ve = r(K);
-		C(ve, 21, () => j(fe), D, (e, t) => {
-			var n = ce(), i = k(n), a = k(i);
-			o(i);
-			var s = r(i);
-			C(s, 17, () => j(x), D, (e, n) => {
-				var r = se(), i = k(r, !0);
-				o(r), d((e, t) => {
-					b(r, "title", e), w(i, t);
-				}, [() => J(j(t).row?.[j(n)]), () => J(j(t).row?.[j(n)])]), y(e, r);
-			}), o(n), d(() => b(a, "title", `Open spectrum ${j(t).index + 1}`)), O("click", a, () => ye(j(t).index)), y(e, n);
+		var v = d(l), x = t(v);
+		a(v), a(c);
+		var T = d(c), D = t(T), k = d(t(D)), A = t(k), F = t(A);
+		let ie;
+		i(), a(A);
+		var ae = d(A);
+		h(ae, 17, () => E(N), S, (e, n) => {
+			var r = se(), i = t(r);
+			let o;
+			var s = d(i), c = t(s, !0);
+			a(s), a(r), O((e, t) => {
+				y(r, "aria-pressed", e), o = w(i, 1, "checkmark svelte-r41nsf", null, o, t), g(c, E(n));
+			}, [() => E(b).includes(E(n)), () => ({ checked: E(b).includes(E(n)) })]), f("click", r, () => _e(E(n))), C(e, r);
+		}), a(k), a(D);
+		var L = d(D), B = d(t(L));
+		ne(B), a(L), a(T), a(s);
+		var V = d(s, 2), U = t(V), W = t(U), K = t(W), ye = d(t(K), 2);
+		h(ye, 17, () => E(b), S, (e, n) => {
+			var r = ce(), i = t(r, !0);
+			a(r), O(() => g(i, E(n))), C(e, r);
+		}), a(K), a(W);
+		var J = d(W);
+		h(J, 21, () => E(me), S, (e, n) => {
+			var r = ue(), i = t(r), o = t(i, !0);
+			a(i);
+			var s = d(i), c = t(s);
+			a(s);
+			var l = d(s);
+			h(l, 17, () => E(b), S, (e, r) => {
+				var i = le(), o = t(i, !0);
+				a(i), O((e, t) => {
+					y(i, "title", e), g(o, t);
+				}, [() => G(E(n).row?.[E(r)]), () => G(E(n).row?.[E(r)])]), C(e, i);
+			}), a(r), O(() => {
+				g(o, E(R) + E(n).index + 1), y(c, "title", `Open spectrum ${E(R) + E(n).index + 1}`);
+			}), f("click", c, () => be(E(n).index)), C(e, r);
 		}, (e) => {
-			var t = le(), n = k(t);
-			o(t), d(() => b(n, "colspan", j(x).length + 1)), y(e, t);
-		}), o(ve), o(W), o(U);
-		var X = r(U, 2), Z = k(X), be = k(Z);
-		o(Z);
-		var xe = r(Z), Q = k(xe), Se = r(Q), $ = k(Se);
-		T($);
-		var Ce = r($);
-		o(Se);
-		var we = r(Se);
-		o(xe);
-		var Te = r(xe), Ee = k(Te, !0);
-		o(Te), o(X), o(t), d((e, r) => {
-			b(t, "id", p.shared.elem_id ?? ""), n = g(t, 1, `msentity-viewer ${e ?? ""}`, "svelte-r41nsf", n, {
-				invisible: p.shared.visible === "hidden",
-				"fixed-height": p.props.height != null
-			}), ne(t, `width:${j(pe)};height:${j(me)}`), w(v, `${r ?? ""} spectra · ${j(x).length ?? ""}/${j(F).length ?? ""} columns${j(P)?.description ? ` · ${j(P).description}` : ""}`), m(L, j(x).length === j(F).length), w(be, `${j(I).length ? j(V) + 1 : 0}–${j(V) + j(I).length} of ${j(H) ?? ""}`), Q.disabled = j(z) === 0 || j(N), b($, "max", j(G)), te($, j(z) + 1), $.disabled = j(N), w(Ce, ` / ${j(G) ?? ""}`), we.disabled = j(z) >= j(G) - 1 || j(N), w(Ee, j(N) ? "Loading…" : `${j(de)} rows/page`);
-		}, [() => (p.shared.elem_classes ?? []).join(" "), () => j(H).toLocaleString()]), O("change", L, (e) => l(x, e.currentTarget.checked ? [...j(F)] : [], !0)), ee(B, () => j(h), (e) => l(h, e)), O("click", Q, () => Y(j(z) - 1)), O("change", $, (e) => _e(e.currentTarget.value)), O("keydown", $, (e) => e.key === "Enter" && _e(e.currentTarget.value)), O("click", we, () => Y(j(z) + 1)), y(e, t);
+			var n = de(), r = t(n);
+			a(n), O(() => y(r, "colspan", E(b).length + 2)), C(e, n);
+		}), a(J), a(U), a(V);
+		var Y = d(V, 2), X = t(Y), xe = t(X);
+		a(X);
+		var Z = d(X), Se = t(Z), Q = d(Se), $ = t(Q);
+		ne($);
+		var Ce = d($);
+		a(Q);
+		var we = d(Q);
+		a(Z);
+		var Te = d(Z), Ee = t(Te, !0);
+		a(Te), a(Y), a(r), O((e, t) => {
+			y(r, "id", m.shared.elem_id ?? ""), o = w(r, 1, `msentity-viewer ${e ?? ""}`, "svelte-r41nsf", o, {
+				invisible: m.shared.visible === "hidden",
+				"fixed-height": m.props.height != null
+			}), te(r, `width:${E(he)};height:${E(ge)}`), g(x, `${t ?? ""} spectra · ${E(b).length ?? ""}/${E(N).length ?? ""} columns${E(M)?.description ? ` · ${E(M).description}` : ""}`), y(A, "aria-pressed", E(b).length === E(N).length && E(N).length > 0), ie = w(F, 1, "checkmark svelte-r41nsf", null, ie, { checked: E(b).length === E(N).length && E(N).length > 0 }), g(xe, `${E(P).length ? E(R) + 1 : 0}–${E(R) + E(P).length} of ${E(z) ?? ""}`), Se.disabled = E(I) === 0 || E(j), y($, "max", E(H)), p($, E(I) + 1), $.disabled = E(j), g(Ce, ` / ${E(H) ?? ""}`), we.disabled = E(I) >= E(H) - 1 || E(j), g(Ee, E(j) ? "Loading…" : `${E(pe)} rows/page`);
+		}, [() => (m.shared.elem_classes ?? []).join(" "), () => E(z).toLocaleString()]), f("click", A, () => n(b, E(b).length === E(N).length ? [] : [...E(N)], !0)), ee(B, () => E(_), (e) => n(_, e)), f("click", Se, () => q(E(I) - 1)), f("change", $, (e) => ve(e.currentTarget.value)), f("keydown", $, (e) => e.key === "Enter" && ve(e.currentTarget.value)), f("click", we, () => q(E(I) + 1)), C(e, r);
 	};
-	_(Z, (e) => {
-		p.shared.visible !== !1 && e(be);
-	}), y(i, X), c();
+	re(Y, (e) => {
+		m.shared.visible !== !1 && e(X);
+	}), C(e, J), o();
 }
 //#endregion
-export { z as default };
+export { I as default };

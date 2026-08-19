@@ -36,10 +36,9 @@ dataset = MSDataset(
     description="450 spectra × 25 metadata columns",
 )
 
-with gr.Blocks(title="Large MSEntityViewer demo") as demo:
+with gr.Blocks(title="Large MSEntityViewer demo", fill_width=True) as demo:
     gr.Markdown("# Large dataset test")
-    MSEntityViewer(dataset, label="Large spectral library", page_size=20)
+    MSEntityViewer(dataset, page_size=20)
 
 if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0")
-

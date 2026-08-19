@@ -20,6 +20,8 @@ class MSEntityViewer(Component):
         width: int | str | None = None,
         height: int | str | None = None,
         label: str | None = None,
+        scale: int | None = 1,
+        min_width: int | None = None,
         **kwargs: Any,
     ) -> None:
         if isinstance(page_size, bool) or not isinstance(page_size, int) or page_size < 1:
@@ -42,7 +44,13 @@ class MSEntityViewer(Component):
         self.width = width
         self.height = height
         self._dataset: Any = None
-        super().__init__(value=value, label=label, **kwargs)
+        super().__init__(
+            value=value,
+            label=label,
+            scale=scale,
+            min_width=min_width,
+            **kwargs,
+        )
         if get_blocks_context() is not None:
             self.page_request(
                 self._load_page,

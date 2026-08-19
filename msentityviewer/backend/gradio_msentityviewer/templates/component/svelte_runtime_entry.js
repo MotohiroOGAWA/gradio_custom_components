@@ -1,4 +1,4 @@
-import { f as e, m as t } from "./index-client-DMp6uzv8.js";
+import { d as e, p as t } from "./index-client-CVlU5n3x.js";
 //#region \0rolldown/runtime.js
 var n = Object.defineProperty, r = /* @__PURE__ */ ((e, t) => {
 	let r = {};

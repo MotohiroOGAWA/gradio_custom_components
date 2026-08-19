@@ -25,6 +25,20 @@ With `initial_columns=None` (the default), every metadata column is checked and
 visible. Users can toggle all columns or individual columns from the Columns
 menu.
 
+Like a Gradio Dataframe, the component can be created empty and used as an
+event output later:
+
+```python
+viewer = MSEntityViewer(value=None, page_size=20)
+
+# The callback may return any MSDataset. Returning another dataset later
+# replaces the current table and spectrum source.
+load_button.click(load_dataset, inputs=dataset_name, outputs=viewer)
+```
+
+See `demo/dynamic_app.py` for a runnable load-and-replace example. The default
+label is `None`, so no label row is reserved unless `label=` is supplied.
+
 ## Installation
 
 ```bash
