@@ -3,7 +3,7 @@ import gradio as gr
 from app import demo as app
 import os
 
-_docs = {'MSEntityViewer': {'description': 'Display an msentity MSDataset as a searchable spectrum table.\n\nEach row contains a spectrum button. Clicking it opens (or reuses) a separate\nbrowser window and switches that window to the selected mass spectrum.', 'members': {'__init__': {'value': {'type': 'Any', 'default': 'value = None', 'description': None}, 'label': {'type': 'str | I18nData | None', 'default': 'value = None', 'description': None}, 'info': {'type': 'str | I18nData | None', 'default': 'value = None', 'description': None}, 'show_label': {'type': 'bool | None', 'default': 'value = None', 'description': None}, 'container': {'type': 'bool', 'default': 'value = True', 'description': None}, 'scale': {'type': 'int | None', 'default': 'value = None', 'description': None}, 'min_width': {'type': 'int | None', 'default': 'value = None', 'description': None}, 'interactive': {'type': 'bool | None', 'default': 'value = None', 'description': None}, 'visible': {'type': "bool | Literal['hidden']", 'default': 'value = True', 'description': None}, 'elem_id': {'type': 'str | None', 'default': 'value = None', 'description': None}, 'elem_classes': {'type': 'list[str] | str | None', 'default': 'value = None', 'description': None}, 'render': {'type': 'bool', 'default': 'value = True', 'description': None}, 'key': {'type': 'int | str | tuple[int | str, ...] | None', 'default': 'value = None', 'description': None}, 'preserved_by_key': {'type': 'list[str] | str | None', 'default': 'value = "value"', 'description': None}, 'load_fn': {'type': 'Callable | None', 'default': 'value = None', 'description': None}, 'every': {'type': 'Timer | float | None', 'default': 'value = None', 'description': None}, 'inputs': {'type': 'Component | Sequence[Component] | set[Component] | None', 'default': 'value = None', 'description': None}}, 'postprocess': {'value': {'type': 'Any', 'description': "The output data received by the component from the user's function in the backend."}}, 'preprocess': {'return': {'type': 'Any', 'description': "The preprocessed input data sent to the user's function in the backend."}, 'value': None}}, 'events': {'change': {'type': None, 'default': None, 'description': ''}, 'select': {'type': None, 'default': None, 'description': ''}}}, '__meta__': {'additional_interfaces': {}, 'user_fn_refs': {'MSEntityViewer': []}}}
+_docs = {'MSEntityViewer': {'description': 'Display an msentity MSDataset as a searchable spectrum table.\n\nEach row contains a spectrum button. Clicking it opens (or reuses) a separate\nbrowser window and switches that window to the selected mass spectrum.', 'members': {'__init__': {'value': {'type': 'typing.Any', 'default': 'None', 'description': None}, 'page_size': {'type': 'int', 'default': '20', 'description': None}, 'initial_page': {'type': 'int', 'default': '1', 'description': None}, 'initial_columns': {'type': 'list[str] | None', 'default': 'None', 'description': None}, 'width': {'type': 'int | str | None', 'default': 'None', 'description': None}, 'height': {'type': 'int | str | None', 'default': 'None', 'description': None}, 'label': {'type': 'str | None', 'default': 'None', 'description': None}, 'scale': {'type': 'int | None', 'default': '1', 'description': None}, 'min_width': {'type': 'int | None', 'default': 'None', 'description': None}, 'kwargs': {'type': 'typing.Any', 'description': None}, 'return': {'type': 'None', 'description': None}}, 'postprocess': {'value': {'type': 'typing.Any', 'description': "The output data received by the component from the user's function in the backend."}}, 'preprocess': {'return': {'type': 'typing.Any', 'description': "The preprocessed input data sent to the user's function in the backend."}, 'value': None}}, 'events': {'change': {'type': None, 'default': None, 'description': ''}, 'select': {'type': None, 'default': None, 'description': ''}, 'page_request': {'type': None, 'default': None, 'description': ''}}}, '__meta__': {'additional_interfaces': {}, 'user_fn_refs': {'MSEntityViewer': []}}}
 
 abs_path = os.path.join(os.path.dirname(__file__), "css.css")
 
@@ -71,11 +71,10 @@ dataset = MSDataset(
 
 with gr.Blocks(title="MSEntityViewer demo") as demo:
     gr.Markdown("# msentity spectrum browser")
-    MSEntityViewer(dataset, label="Mass spectra")
+    MSEntityViewer(dataset, label="Mass spectra", page_size=20)
 
 if __name__ == "__main__":
     demo.launch()
-
 
 ```
 """, elem_classes=["md-custom"], header_links=True)
@@ -112,8 +111,8 @@ The code snippet below is accurate in cases where the component is used as both 
 
  ```python
 def predict(
-    value: Any
-) -> Any:
+    value: typing.Any
+) -> typing.Any:
     return value
 ```
 """, elem_classes=["md-custom", "MSEntityViewer-user-fn"], header_links=True)
